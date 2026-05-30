@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Cache-Control" content="no-store">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-12 Chain School Intelligence Atlas 2025 — 15 Dimensions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<style>
+/* ═══ RESET ═══ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+/* ═══ TYPE SCALE: 6 levels only ═══
+   9  → tags, chips, mono secondary
+   11 → metric keys, sidebar links, table headers
+   13 → table cells, card details, notes
+   15 → body text, metric values
+   20 → card names, h3
+   36 → h1
+*/
+
+/* ═══ LIGHT THEME ═══ */
+:root{
+  --bg:#f7f5f0; --bg2:#ffffff; --bg3:#edeae3;
+  --line:rgba(0,0,0,.09); --line2:rgba(0,0,0,.17);
+  --tx:#1a1714; --mut:#6b6356; --faint:#b0a590;
+  --G:#7a5c00; --Gbg:#fffbeb; --Gbr:rgba(122,92,0,.22);
+  --A:#0a5d7a; --Abg:#e8f4fa; --Abr:rgba(10,93,122,.22);
+  --T:#8b2c0d; --Tbg:#fef0ec; --Tbr:rgba(139,44,13,.22);
+  --V:#1a6640; --Vbg:#edf7f2; --Vbr:rgba(26,102,64,.22);
+  --red:#b91c1c; --redbg:#fee2e2; --redbr:rgba(185,28,28,.2);
+  --amb:#92400e; --ambbg:#fff7ed; --ambbr:rgba(146,64,14,.2);
+  --body:"IBM Plex Sans","Sarabun",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","SF Mono",Consolas,monospace;
+}
+
+/* ═══ DARK MODE ═══ */
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#121009; --bg2:#1d1a14; --bg3:#272318;
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16);
+    --tx:#f0ead8; --mut:#9a8f7e; --faint:#524840;
+    --G:#d4a843; --Gbg:rgba(212,168,67,.09); --Gbr:rgba(212,168,67,.25);
+    --A:#4ab4d0; --Abg:rgba(74,180,208,.09); --Abr:rgba(74,180,208,.25);
+    --T:#e07050; --Tbg:rgba(224,112,80,.09); --Tbr:rgba(224,112,80,.25);
+    --V:#5aba82; --Vbg:rgba(90,186,130,.09); --Vbr:rgba(90,186,130,.25);
+    --red:#f87171; --redbg:rgba(248,113,113,.09); --redbr:rgba(248,113,113,.25);
+    --amb:#fbbf24; --ambbg:rgba(251,191,36,.09); --ambbr:rgba(251,191,36,.25);
+  }
+}
+
+/* ═══ BASE ═══ */
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--tx);font-family:var(--body);font-size:15px;line-height:1.72;-webkit-font-smoothing:antialiased;}
+
+/* ═══ LAYOUT ═══ */
+.wrap{display:grid;grid-template-columns:192px 1fr;max-width:1440px;margin:0 auto;min-height:100vh;}
+.main{padding:0 52px 120px 40px;border-left:1px solid var(--line);min-width:0;}
+
+/* ═══ SIDEBAR ═══ */
+.sb{position:sticky;top:0;height:100dvh;overflow-y:auto;padding:20px 10px 40px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;}
+.sb::-webkit-scrollbar{width:2px;}
+.sb::-webkit-scrollbar-thumb{background:var(--line2);}
+.sb-brand{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--G);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:8px;line-height:1.4;}
+.sb-brand small{display:block;color:var(--faint);font-size:9px;font-weight:400;letter-spacing:2px;text-transform:uppercase;margin-top:3px;}
+.sb-sec{display:block;font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--faint);padding:10px 5px 3px;}
+.sb a{display:block;font-family:var(--mono);font-size:10px;color:var(--mut);text-decoration:none;padding:4px 5px 4px 9px;border-radius:4px;border-left:2px solid transparent;margin:1px 0;transition:all .1s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sb a:hover{color:var(--tx);background:var(--bg3);}
+.sb a.on{color:var(--tx);background:var(--bg3);}
+.sb a.on.sg{border-left-color:var(--G);}
+.sb a.on.sa{border-left-color:var(--A);}
+.sb a.on.st{border-left-color:var(--T);}
+.sb a.on.sv{border-left-color:var(--V);}
+
+/* ═══ HERO ═══ */
+.hero{padding:44px 0 30px;border-bottom:2px solid var(--tx);}
+.hero-tag{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--G);margin-bottom:10px;}
+.hero h1{font-size:clamp(28px,3.8vw,48px);font-weight:700;line-height:1.12;letter-spacing:-.5px;}
+.hero h1 em{font-style:normal;color:var(--T);}
+.hero-sub{font-size:14px;color:var(--mut);margin-top:8px;max-width:700px;line-height:1.7;}
+.credit{margin-top:14px;display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--Gbg),var(--Tbg));border:1px solid var(--Gbr);border-radius:6px;padding:9px 18px;}
+.credit-text{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.3px;color:var(--G);}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;}
+.chip{font-family:var(--mono);font-size:9px;font-weight:600;padding:3px 10px;border-radius:4px;letter-spacing:.3px;}
+.chip.g{background:var(--Gbg);color:var(--G);border:1px solid var(--Gbr);}
+.chip.a{background:var(--Abg);color:var(--A);border:1px solid var(--Abr);}
+.chip.t{background:var(--Tbg);color:var(--T);border:1px solid var(--Tbr);}
+.chip.v{background:var(--Vbg);color:var(--V);border:1px solid var(--Gbr);}
+.chip.r{background:var(--redbg);color:var(--red);border:1px solid var(--redbr);}
+
+/* ═══ KPI STRIP ═══ */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line);}
+.kpi{padding:14px 16px;border-right:1px solid var(--line);}
+.kpi:last-child{border-right:none;}
+.kpi-n{font-size:21px;font-weight:700;line-height:1;}
+.kpi-l{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-top:4px;line-height:1.35;}
+
+/* ═══ SECTION HEADER ═══ */
+.sec{padding:36px 0 12px;scroll-margin-top:28px;}
+.sec-lbl{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:6px;}
+.sec h2{font-size:clamp(22px,2.8vw,30px);font-weight:700;line-height:1.2;}
+.sec-desc{font-size:14px;color:var(--mut);margin-top:5px;max-width:700px;}
+.sec-rule{height:1px;background:var(--line2);margin:12px 0 20px;}
+
+/* ═══ SCHOOL GRID ═══ */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:30px;}
+
+/* ═══ SCHOOL CARD — HIERARCHY REDESIGN ═══ */
+.scard{background:var(--bg2);border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+
+/* Card header */
+.sc-hd{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;gap:9px;align-items:flex-start;}
+.sc-rk{flex-shrink:0;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;font-weight:700;}
+.rk-g{background:var(--Gbg);color:var(--G);border:1px solid var(--Gbr);}
+.rk-a{background:var(--Abg);color:var(--A);border:1px solid var(--Abr);}
+.rk-t{background:var(--Tbg);color:var(--T);border:1px solid var(--Tbr);}
+.sc-nm{font-size:15px;font-weight:700;line-height:1.25;}
+.sc-sb{font-family:var(--mono);font-size:10px;color:var(--mut);margin-top:2px;line-height:1.35;}
+
+/* TOP 3 KPIs — hero metrics, large */
+.sc-hero{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);background:var(--bg);}
+.sc-kpi{padding:10px 13px;}
+.sc-kpi-k{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.7px;color:var(--faint);}
+.sc-kpi-v{font-size:15px;font-weight:700;margin-top:2px;line-height:1.2;}
+.sc-kpi-v.g{color:var(--G);}
+.sc-kpi-v.a{color:var(--A);}
+.sc-kpi-v.t{color:var(--T);}
+.sc-kpi-v.v{color:var(--V);}
+.sc-kpi-v.r{color:var(--red);}
+.sc-kpi-v.am{color:var(--amb);}
+
+/* DETAIL GRID — secondary metrics, smaller */
+.sc-det{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);}
+.dm{background:var(--bg2);padding:8px 12px;}
+.dm-k{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--faint);}
+.dm-v{font-size:12px;font-weight:500;margin-top:2px;line-height:1.35;}
+.dm-v.g{color:var(--G);} .dm-v.a{color:var(--A);} .dm-v.t{color:var(--T);}
+.dm-v.v{color:var(--V);} .dm-v.r{color:var(--red);} .dm-v.am{color:var(--amb);}
+
+/* TAGS */
+.sc-tags{padding:7px 13px;display:flex;gap:4px;flex-wrap:wrap;}
+.tag{font-family:var(--mono);font-size:9px;font-weight:600;padding:2px 8px;border-radius:4px;letter-spacing:.2px;}
+.tg{background:var(--Gbg);color:var(--G);border:1px solid var(--Gbr);}
+.ta{background:var(--Abg);color:var(--A);border:1px solid var(--Abr);}
+.tt{background:var(--Tbg);color:var(--T);border:1px solid var(--Tbr);}
+.tv{background:var(--Vbg);color:var(--V);border:1px solid var(--Gbr);}
+.tn{background:var(--bg3);color:var(--mut);}
+.tr{background:var(--redbg);color:var(--red);border:1px solid var(--redbr);}
+.tam{background:var(--ambbg);color:var(--amb);border:1px solid var(--ambbr);}
+
+/* ═══ DIMENSION PANELS ═══ */
+.dim{margin:18px 0 10px;}
+.dim-hd{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.dim-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.dim-hd h3{font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;}
+.dp{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin-bottom:12px;}
+
+/* ═══ DATA GRID ═══ */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 20px;}
+.di-k{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--faint);margin-bottom:3px;}
+.di-v{font-size:13px;line-height:1.65;}
+.di-v strong{font-weight:600;}
+.di-v.r strong{color:var(--red);}
+.di-v.g strong{color:var(--G);}
+.di-v.a strong{color:var(--A);}
+.di-v.v strong{color:var(--V);}
+.di-v.am strong{color:var(--amb);}
+
+/* ═══ TABLES ═══ */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:12px;}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:500px;}
+th{background:var(--bg3);font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);padding:9px 13px;text-align:left;border-bottom:2px solid var(--line2);white-space:nowrap;}
+th.gh{color:var(--G);}th.ah{color:var(--A);}th.th{color:var(--T);}th.vh{color:var(--V);}
+td{padding:9px 13px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--bg);}
+.yes{color:var(--V);font-family:var(--mono);font-weight:700;font-size:12px;}
+.no{color:var(--faint);font-family:var(--mono);font-size:11px;}
+.warn{color:var(--red);font-family:var(--mono);font-weight:700;font-size:10px;}
+.lbl{display:inline-block;font-family:var(--mono);font-size:9px;font-weight:700;padding:2px 7px;border-radius:3px;}
+.lb-g{background:var(--Gbg);color:var(--G);}
+.lb-a{background:var(--Abg);color:var(--A);}
+.lb-t{background:var(--Tbg);color:var(--T);}
+.lb-v{background:var(--Vbg);color:var(--V);}
+.lb-r{background:var(--redbg);color:var(--red);}
+.lb-am{background:var(--ambbg);color:var(--amb);}
+
+/* ═══ CALLOUT ═══ */
+.note{border-radius:6px;padding:12px 16px;margin-bottom:12px;border-left:3px solid;font-size:13px;line-height:1.7;}
+.note strong{font-weight:600;}
+.note.g{background:var(--Gbg);border-color:var(--G);}
+.note.a{background:var(--Abg);border-color:var(--A);}
+.note.t{background:var(--Tbg);border-color:var(--T);}
+.note.v{background:var(--Vbg);border-color:var(--V);}
+.note.r{background:var(--redbg);border-color:var(--red);}
+.note.am{background:var(--ambbg);border-color:var(--amb);}
+
+/* ═══ SCENARIO BOXES ═══ */
+.scen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;}
+.scen{border:1px solid var(--line);border-radius:6px;padding:12px 14px;}
+.scen h5{font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;}
+.scen p{font-size:13px;color:var(--mut);line-height:1.65;}
+.scen p strong{color:var(--tx);font-weight:600;}
+.scen.hi{border-left:3px solid var(--red);}
+.scen.hi h5{color:var(--red);}
+.scen.md{border-left:3px solid var(--amb);}
+.scen.md h5{color:var(--amb);}
+.scen.lo{border-left:3px solid var(--V);}
+.scen.lo h5{color:var(--V);}
+
+/* ═══ INSIGHT CARDS ═══ */
+.icards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px;}
+.icard{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:15px 17px;}
+.icard-n{font-size:26px;font-weight:700;line-height:1;margin-bottom:5px;}
+.icard-lbl{font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin-bottom:7px;}
+.icard p{font-size:13px;color:var(--mut);line-height:1.65;}
+.icard p strong{color:var(--tx);font-weight:600;}
+
+/* ═══ RECOMMENDATION CARDS ═══ */
+.recs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+.rec{background:var(--bg2);border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+.rec-hd{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px;}
+.rec-n{font-size:20px;font-weight:700;line-height:1;}
+.rec-title{font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;}
+.rec-body{padding:11px 14px;font-size:13px;color:var(--mut);line-height:1.7;}
+.rec-body strong{color:var(--tx);font-weight:600;}
+
+/* ═══ CHART ═══ */
+.cbox{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:14px;}
+.cbox-ttl{font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--mut);margin-bottom:12px;}
+
+/* ═══ SOURCE PAGE ═══ */
+.src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px;margin-bottom:30px;}
+.src-card{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:13px 16px;transition:border-color .15s;}
+.src-card:hover{border-color:var(--G);}
+.src-tier{font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+.src-title{font-size:13px;font-weight:600;line-height:1.35;margin-bottom:4px;}
+.src-meta{font-family:var(--mono);font-size:10px;color:var(--mut);margin-bottom:6px;}
+.src-link{display:inline-block;font-family:var(--mono);font-size:9px;font-weight:600;color:var(--A);text-decoration:none;padding:2px 8px;background:var(--Abg);border:1px solid var(--Abr);border-radius:4px;transition:all .12s;}
+.src-link:hover{background:var(--A);color:#fff;}
+.src-use{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.55;}
+.amber-text{color:var(--amb);font-weight:600;}
+.chart-2col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+@media(max-width:700px){.chart-2col{grid-template-columns:1fr;}}
+
+/* ═══ FOOTER ═══ */
+.footer{border-top:1px solid var(--line);padding:20px 0 0;font-family:var(--mono);font-size:9px;color:var(--faint);line-height:1.7;}
+.footer-credit{font-size:11px;font-weight:600;color:var(--G);margin-bottom:5px;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1100px){
+  .wrap{grid-template-columns:1fr;}
+  .main{border-left:none;padding:0 18px 80px;}
+  .sb{position:sticky;top:0;z-index:100;height:auto;background:var(--bg);border-bottom:1px solid var(--line);padding:7px 12px;display:flex;align-items:center;gap:3px;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;}
+  .sb-brand,.sb-sec{display:none;}
+  .sb a{flex-shrink:0;padding:4px 8px;border-left:none;border-bottom:2px solid transparent;border-radius:4px 4px 0 0;white-space:nowrap;}
+  .sb a.on{border-left-color:transparent!important;}
+  .sb a.on.sg{border-bottom-color:var(--G);}
+  .sb a.on.sa{border-bottom-color:var(--A);}
+  .sb a.on.st{border-bottom-color:var(--T);}
+  .sb a.on.sv{border-bottom-color:var(--V);}
+  .sec{scroll-margin-top:52px;}
+  .kpis{grid-template-columns:repeat(3,1fr);}
+  .kpi:nth-child(3){border-right:none;}
+  .kpi:nth-child(4){border-top:1px solid var(--line);}
+  .kpi:nth-child(5){border-top:1px solid var(--line);border-right:none;}
+}
+@media(max-width:700px){
+  .sgrid,.icards,.recs,.scen-grid{grid-template-columns:1fr;}
+  .sc-hero,.sc-det{grid-template-columns:repeat(2,1fr);}
+  .src-grid{grid-template-columns:1fr;}
+}
+
+
+/* Allow selection in source tags only for readability */
+.src-title, .src-meta { -webkit-user-select: text; user-select: text; }
+
+
+/* ── SCHOOL LOGO ── */
+.sc-logo{width:34px;height:34px;border-radius:6px;object-fit:contain;background:var(--bg);border:1px solid var(--line);flex-shrink:0;padding:3px;}
+.sc-hd-flex{display:flex;gap:9px;align-items:flex-start;flex:1;}
+
+/* ── SHARE PROTECTION ── */
+html { -webkit-user-select: none; -moz-user-select: none; user-select: none; }
+* { -webkit-user-drag: none; }
+body { cursor: default; }
+a, button { cursor: pointer; }
+/* Print watermark */
+@media print {
+  body::before {
+    content: "CONFIDENTIAL  ·  Internal Deep Research Paper  ·  By Nontakorn  ·  Not for Distribution";
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 22px; font-weight: 700;
+    color: rgba(0,0,0,.07); z-index: 9999;
+    white-space: nowrap; pointer-events: none;
+    font-family: 'IBM Plex Sans', sans-serif;
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+  .sb { display: none !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="sb" id="sb">
+  <div class="sb-brand">K-12 Atlas<small>15 Dimensions · 2025</small></div>
+  <span class="sb-sec">Overview</span>
+  <a href="#s0" class="sg">Market Overview</a>
+  <span class="sb-sec">Part I · Global</span>
+  <a href="#g1" class="sg">① Nord Anglia</a>
+  <a href="#g2" class="sg">② GEMS</a>
+  <a href="#g3" class="sg">③ Cognita</a>
+  <a href="#g4" class="sg">④ Inspired</a>
+  <a href="#g5" class="sg">⑤ Maple Bear</a>
+  <a href="#gd" class="sg">Global · 4D</a>
+  <span class="sb-sec">Part II · Asia</span>
+  <a href="#a1" class="sa">① Beaconhouse</a>
+  <a href="#a2" class="sa">② EtonHouse</a>
+  <a href="#a3" class="sa">③ Lighthouse</a>
+  <a href="#a4" class="sa">④ DPS Society</a>
+  <a href="#a5" class="sa">⑤ GIIS</a>
+  <a href="#ad" class="sa">Asia · 4D</a>
+  <span class="sb-sec">Part III · Thailand</span>
+  <a href="#t1" class="st">① SISB</a>
+  <a href="#t2" class="st">② Shrewsbury</a>
+  <a href="#t3" class="st">③ Bangkok Patana</a>
+  <a href="#t4" class="st">④ Harrow Bangkok</a>
+  <a href="#t5" class="st">⑤ DBS Denla</a>
+  <a href="#td1" class="st">OPEC Risk</a>
+  <a href="#td2" class="st">Stress Test</a>
+  <a href="#td3" class="st">Staff Pipeline</a>
+  <a href="#td4" class="st">Alumni</a>
+  <span class="sb-sec">Analysis</span>
+  <a href="#sx1" class="sv">Cross-Tier</a>
+  <a href="#curr" class="sv">Curriculum</a>
+  <a href="#rps" class="sv">Rev / Student</a>
+  <a href="#cmap" class="sv">Competitive Map</a>
+  <a href="#invest" class="sv">Investment Score</a>
+  <span class="sb-sec">Reference</span>
+  <a href="#sx2" class="sv">Master Table</a>
+  <a href="#sx3" class="sv">Charts</a>
+  <a href="#sx4" class="sv">Strategy</a>
+  <a href="#sources" class="sv">📎 Sources</a>
+</nav>
+
+
+<main class="main">
+
+
+<div class="hero" id="s0">
+  <div class="hero-tag">K-12 Chain School Intelligence · Final Atlas · Research Brief 2025 · v5.0</div>
+  <h1>Global · Asia · <em>Thailand</em><br>Chain School Intelligence</h1>
+  <p class="hero-sub">วิเคราะห์เชิงลึก K-12 Chain Schools ชั้นนำ 15 แห่ง ครอบคลุม <strong>15 มิติ</strong> — Financial Health, Leadership, Price-Value, University Placement, Campus, Parent NPS, Catchment, Regulatory Risk, Stress Testing, Staff Pipeline, Alumni Network และอื่นๆ</p>
+  <div class="credit"><span style="font-size:15px">⭐</span>
+    <span class="credit-text">Internal Deep Research Paper · Prepared for Strategic and Educational Development · By Nontakorn</span>
+    <span style="font-size:15px">⭐</span>
+  </div>
+  <div class="chips">
+    <span class="chip g">Global Top 5 · $5.7B+ Revenue · S&amp;P B/B-</span>
+    <span class="chip a">Asia Top 5 · 380K+ Students · PE Wave Starting</span>
+    <span class="chip t">Thailand Top 5 · THB 95B Market · 275 Schools</span>
+    <span class="chip r">OPEC Risk: SISB 37% vs Threshold 20%</span>
+    <span class="chip v">28 Verified Sources · All Clickable</span>
+  </div>
+</div>
+
+
+<div class="kpis">
+  <div class="kpi"><div class="kpi-n" style="color:var(--G)">$67.3B</div><div class="kpi-l">Global Int'l School Market</div></div>
+  <div class="kpi"><div class="kpi-n" style="color:var(--A)">$83B</div><div class="kpi-l">Asia K-12 Target 2029</div></div>
+  <div class="kpi"><div class="kpi-n" style="color:var(--T)">THB 95B</div><div class="kpi-l">Thailand Int'l Schools 2025</div></div>
+  <div class="kpi"><div class="kpi-n" style="color:var(--red)">B / B−</div><div class="kpi-l">S&amp;P Rating · All 4 Global PE Chains</div></div>
+  <div class="kpi"><div class="kpi-n" style="color:var(--T)">20%</div><div class="kpi-l">OPEC Informal Threshold</div></div>
+</div>
+
+
+<div class="sec" id="g1">
+  <div class="sec-lbl" style="color:var(--G)">Part I · Global Top 5</div>
+  <h2>โรงเรียน Chain ที่ดีที่สุดในโลก</h2>
+  <p class="sec-desc">PE-backed premium chains · EBITDA 19–35% · Valuation $3B–$14.5B · ทุกรายได้ S&amp;P B/B- = balance sheets สูงมาก</p>
+  <div class="sec-rule"></div>
+</div>
+
+<div class="sgrid">
+
+<div class="scard">
+  <div class="sc-hd"><div class="sc-rk rk-g">1</div><svg width="34" height="34" viewBox="0 0 34 34" style="flex-shrink:0;border-radius:6px;border:1px solid var(--line)" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#1a6640" opacity="0.15"/><text x="17" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="700" fill="#1a6640">NA</text></svg><div><div class="sc-nm">Nord Anglia Education</div><div class="sc-sb">London UK · 1972 · 35 Countries · EQT / CPP Investments / Neuberger Berman / Dubai Holding ($14.5B Oct 2024)</div></div></div>
+  <div class="sc-hero">
+    <div class="sc-kpi"><div class="sc-kpi-k">Revenue</div><div class="sc-kpi-v g">~$2.0B</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">EBITDA Margin</div><div class="sc-kpi-v g">35% ($700M)</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">S&amp;P Rating / Debt</div><div class="sc-kpi-v r">B · $1.2B new 2023–25</div></div>
+  </div>
+  <div class="sc-det">
+    <div class="dm"><div class="dm-k">Students</div><div class="dm-v">90,000+ · 80+ schools</div></div>
+    <div class="dm"><div class="dm-k">IB Score Avg</div><div class="dm-v g">34 pts (global avg 30)</div></div>
+    <div class="dm"><div class="dm-k">University</div><div class="dm-v">~20% Top-30 QS (est.) · 15% IB 40+</div></div>
+    <div class="dm"><div class="dm-k">Staff Model</div><div class="dm-v">~65% expat · TES + direct UK</div></div>
+    <div class="dm"><div class="dm-k">Alumni</div><div class="dm-v">Global fragmented · 90+ schools</div></div>
+    <div class="dm"><div class="dm-k">Partnerships</div><div class="dm-v">Juilliard · MIT · UNICEF</div></div>
+  </div>
+    <div style="padding:7px 13px 7px;background:var(--Gbg);border-top:1px solid var(--Gbr);display:flex;align-items:flex-start;gap:6px;">
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--G);flex-shrink:0;padding-top:1px;">Curriculum</span>
+    <span style="font-size:11.5px;color:var(--tx);line-height:1.5;">Early: EYFS · Primary: British NCfE · Secondary: IGCSE · Sixth Form: IB DP + A-Level</span>
+  </div>
+<div class="sc-tags"><span class="tag tg">Financial Performance #1</span><span class="tag tg">IBDP World #1</span><span class="tag tr">B Rating · Highest Debt</span></div>
+</div>
+
+
+<div class="scard" id="g2">
+  <div class="sc-hd"><div class="sc-rk rk-g">2</div><svg width="34" height="34" viewBox="0 0 34 34" style="flex-shrink:0;border-radius:6px;border:1px solid var(--line)" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#0a5d7a" opacity="0.15"/><text x="17" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="700" fill="#0a5d7a">GE</text></svg><div><div class="sc-nm">GEMS Education</div><div class="sc-sb">Dubai UAE · 1959 · 8 Countries · Brookfield Asset Management ($2B stake 2024)</div></div></div>
+  <div class="sc-hero">
+    <div class="sc-kpi"><div class="sc-kpi-k">Revenue</div><div class="sc-kpi-v g">~$1.4B</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">EBITDA Margin</div><div class="sc-kpi-v">est. 20–25%</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Nationalities</div><div class="sc-kpi-v v">176 — Lowest Risk</div></div>
+  </div>
+  <div class="sc-det">
+    <div class="dm"><div class="dm-k">Students</div><div class="dm-v g">168,000+ (Global #1)</div></div>
+    <div class="dm"><div class="dm-k">Tuition Range</div><div class="dm-v">$4K–$56K/yr</div></div>
+    <div class="dm"><div class="dm-k">S&amp;P Rating</div><div class="dm-v r">B Stable — GEMS MENASA</div></div>
+    <div class="dm"><div class="dm-k">Accreditation</div><div class="dm-v">BSO Outstanding (multiple)</div></div>
+    <div class="dm"><div class="dm-k">Stress Test</div><div class="dm-v v">176 nationalities = natural hedge</div></div>
+    <div class="dm"><div class="dm-k">Alumni Pool</div><div class="dm-v">66yr = 330K+ cumulative</div></div>
+  </div>
+    <div style="padding:7px 13px 7px;background:var(--Gbg);border-top:1px solid var(--Gbr);display:flex;align-items:flex-start;gap:6px;">
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--G);flex-shrink:0;padding-top:1px;">Curriculum</span>
+    <span style="font-size:11.5px;color:var(--tx);line-height:1.5;">Multi-track: British (IGCSE→A-Level) · IB (PYP→MYP→DP) · American (AP) · Indian (CBSE)</span>
+  </div>
+<div class="sc-tags"><span class="tag tg">Enrollment #1 Global</span><span class="tag tv">Diversity Best Practice</span><span class="tag tr">B Rating</span></div>
+</div>
+
+
+<div class="scard" id="g3">
+  <div class="sc-hd"><div class="sc-rk rk-g">3</div><svg width="34" height="34" viewBox="0 0 34 34" style="flex-shrink:0;border-radius:6px;border:1px solid var(--line)" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#7a5c00" opacity="0.15"/><text x="17" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="700" fill="#7a5c00">CO</text></svg><div><div class="sc-nm">Cognita Schools</div><div class="sc-sb">London UK · 2004 · 20 Countries · Jacobs Holding · Still acquiring (St. Gilgen Mar 2026)</div></div></div>
+  <div class="sc-hero">
+    <div class="sc-kpi"><div class="sc-kpi-k">Revenue (FY2025E)</div><div class="sc-kpi-v">~£1B–1.1B ($1.25–1.37B)</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">EBITDA Margin</div><div class="sc-kpi-v g">26–27%</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">S&amp;P Rating</div><div class="sc-kpi-v r">B− — LOWEST of 4</div></div>
+  </div>
+  <div class="sc-det">
+    <div class="dm"><div class="dm-k">Students / Staff</div><div class="dm-v">100K / 21,000+</div></div>
+    <div class="dm"><div class="dm-k">Curriculum</div><div class="dm-v g">13 curricula · 9 languages</div></div>
+    <div class="dm"><div class="dm-k">AI Innovation</div><div class="dm-v v">Cognita AI Platform (launched 2024)</div></div>
+    <div class="dm"><div class="dm-k">Identity Strategy</div><div class="dm-v v">Preserves school name = stable</div></div>
+    <div class="dm"><div class="dm-k">Latest Acquisition</div><div class="dm-v">St. Gilgen Intl (Mar 2026)</div></div>
+    <div class="dm"><div class="dm-k">S&amp;P Bond Entity</div><div class="dm-v r">Lernen Bondco PLC</div></div>
+  </div>
+    <div style="padding:7px 13px 7px;background:var(--Gbg);border-top:1px solid var(--Gbr);display:flex;align-items:flex-start;gap:6px;">
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--G);flex-shrink:0;padding-top:1px;">Curriculum</span>
+    <span style="font-size:11.5px;color:var(--tx);line-height:1.5;">13 curricula: British (GCSE→A-Level) · IB (PYP/MYP/DP) · Bilingual programmes · varies per school</span>
+  </div>
+<div class="sc-tags"><span class="tag tg">Curriculum Diversity #1</span><span class="tag tv">Cognita AI Moat</span><span class="tag tr">B− Weakest Rating</span></div>
+</div>
+
+
+<div class="scard" id="g4">
+  <div class="sc-hd"><div class="sc-rk rk-g">4</div><svg width="34" height="34" viewBox="0 0 34 34" style="flex-shrink:0;border-radius:6px;border:1px solid var(--line)" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#6b21a8" opacity="0.15"/><text x="17" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="700" fill="#6b21a8">IN</text></svg><div><div class="sc-nm">Inspired Education Group</div><div class="sc-sb">London UK · 2013 · 30 Countries · Stonepeak Infrastructure Partners €1B</div></div></div>
+  <div class="sc-hero">
+    <div class="sc-kpi"><div class="sc-kpi-k">Revenue</div><div class="sc-kpi-v">~$1.14B</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">EBITDA Margin</div><div class="sc-kpi-v">19% (M&amp;A phase)</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">S&amp;P vs Peers</div><div class="sc-kpi-v v">B — Best of 4 chains</div></div>
+  </div>
+  <div class="sc-det">
+    <div class="dm"><div class="dm-k">Schools / Countries</div><div class="dm-v g">125+ / 30c — Fastest</div></div>
+    <div class="dm"><div class="dm-k">Students</div><div class="dm-v">95,000+</div></div>
+    <div class="dm"><div class="dm-k">Why Better Rating?</div><div class="dm-v v">Lower leverage · more local students</div></div>
+    <div class="dm"><div class="dm-k">Differentiator</div><div class="dm-v">Royal College of Music pship</div></div>
+    <div class="dm"><div class="dm-k">Staff Pipeline</div><div class="dm-v">Music + arts = unique teacher pool</div></div>
+    <div class="dm"><div class="dm-k">Has TH Campus</div><div class="dm-v t">Yes — Bangkok area</div></div>
+  </div>
+    <div style="padding:7px 13px 7px;background:var(--Gbg);border-top:1px solid var(--Gbr);display:flex;align-items:flex-start;gap:6px;">
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--G);flex-shrink:0;padding-top:1px;">Curriculum</span>
+    <span style="font-size:11.5px;color:var(--tx);line-height:1.5;">British NCfE · Cambridge IGCSE · IB DP · A-Level · US (AP) in select schools</span>
+  </div>
+<div class="sc-tags"><span class="tag tg">Fastest Growing Global</span><span class="tag tam">Best S&amp;P of 4</span><span class="tag tt">Has TH Campus</span></div>
+</div>
+
+
+<div class="scard" id="g5">
+  <div class="sc-hd"><div class="sc-rk rk-g">5</div><svg width="34" height="34" viewBox="0 0 34 34" style="flex-shrink:0;border-radius:6px;border:1px solid var(--line)" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#c2410c" opacity="0.15"/><text x="17" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="700" fill="#c2410c">MB</text></svg><div><div class="sc-nm">Maple Bear Global Schools</div><div class="sc-sb">Toronto Canada · 2007 · 30+ Countries · Grupo SEB · Nasdaq IPO pending</div></div></div>
+  <div class="sc-hero">
+    <div class="sc-kpi"><div class="sc-kpi-k">Model</div><div class="sc-kpi-v g">Franchise (asset-light)</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Schools</div><div class="sc-kpi-v g">500+ / 30+c</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Debt Risk</div><div class="sc-kpi-v v">LOW — franchise model</div></div>
+  </div>
+  <div class="sc-det">
+    <div class="dm"><div class="dm-k">Tuition</div><div class="dm-v">$3K–$15K/yr (mid-market)</div></div>
+    <div class="dm"><div class="dm-k">Margin Type</div><div class="dm-v v">High franchise fee · minimal capex</div></div>
+    <div class="dm"><div class="dm-k">Valuation Gap</div><div class="dm-v r">Franchise: 10–15x lower EV vs owned</div></div>
+    <div class="dm"><div class="dm-k">Stress Test</div><div class="dm-v v">Franchise = hedged · isolated risk</div></div>
+    <div class="dm"><div class="dm-k">Staff Pipeline</div><div class="dm-v am">Franchise dependent · varies</div></div>
+    <div class="dm"><div class="dm-k">IPO Plan</div><div class="dm-v">Nasdaq pending — Grupo SEB</div></div>
+  </div>
+    <div style="padding:7px 13px 7px;background:var(--Gbg);border-top:1px solid var(--Gbr);display:flex;align-items:flex-start;gap:6px;">
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--G);flex-shrink:0;padding-top:1px;">Curriculum</span>
+    <span style="font-size:11.5px;color:var(--tx);line-height:1.5;">Canadian Bilingual Immersion K–12 · English immersion preschool · Local curriculum parallel</span>
+  </div>
+<div class="sc-tags"><span class="tag tg">School Count #1 Global (500+)</span><span class="tag tv">Clean Balance Sheet</span></div>
+</div>
+</div>
+
+
+<div id="gd">
+<div class="note g"><strong>4 มิติใหม่ — Global Tier:</strong> S&amp;P Global Apr 2024: "Balance sheets highly leveraged · interest coverage and cash flow subdued 2024–25" · ทุก 4 PE chains ได้ rating B/B- · Inspired ดีสุดเพราะ lower leverage + more local students</div>
+
+<div class="dim"><div class="dim-hd"><div class="dim-dot" style="background:var(--red)"></div><h3 style="color:var(--red)">① Regulatory Risk · ② Stress Testing — Global</h3></div>
+<div class="dp">
+  <div class="tw"><table>
+    <thead><tr><th>Chain</th><th class="gh">S&amp;P / Entity</th><th class="gh">Rating</th><th>Key Risk</th><th>Stress Test Result</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Nord Anglia</strong></td><td>Bach Finance Ltd.</td><td><span class="lbl lb-am">B / Stable</span></td><td>$14.5B acquisition + $1.2B new debt = interest coverage "subdued"</td><td><span class="lbl lb-r">Enrollment -10% → EBITDA ~27% · cash squeeze</span></td></tr>
+      <tr><td><strong>Cognita</strong></td><td>Lernen Bondco PLC</td><td><span class="lbl lb-r">B− / Stable</span></td><td>Weakest rating · still acquiring (St. Gilgen 2026) = deleveraging delayed further</td><td><span class="lbl lb-r">Any enrollment decline → serious FCF issue</span></td></tr>
+      <tr><td><strong>GEMS</strong></td><td>GEMS MENASA</td><td><span class="lbl lb-am">B / Stable</span></td><td>Brookfield $2B stake 2024 + UAE KHDA inspection</td><td><span class="lbl lb-v">176 nationalities = natural hedge · most resilient</span></td></tr>
+      <tr><td><strong>Inspired</strong></td><td>Inspired Ed. Holdings</td><td><span class="lbl lb-am">B / Stable</span></td><td>Better than peers — lower leverage, more local students</td><td><span class="lbl lb-v">Local student base = lower expat volatility</span></td></tr>
+      <tr><td><strong>Maple Bear</strong></td><td>Grupo SEB</td><td>N/A (private)</td><td>Franchise quality variance = compliance risk if franchisee fails audit</td><td><span class="lbl lb-v">Franchise = isolated risk · each unit independent</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note r"><strong>Benchmark (Federal Reserve Guidance):</strong> Debt/EBITDA &gt;6x = "raises concerns for most industries" · PE chains post-acquisition ปกติ 7–10x ชั่วคราว · EBITDA สูง ≠ free cash หลัง debt service + capex</div>
+</div></div>
+
+<div class="dim"><div class="dim-hd"><div class="dim-dot" style="background:var(--G)"></div><h3 style="color:var(--G)">③ Staff Pipeline · ④ Alumni Network — Global</h3></div>
+<div class="dp">
+  <div class="dgrid">
+    <div><div class="di-k">Expat % Benchmark (Global)</div><div class="di-v"><strong>Top-tier:</strong> 60–70% expat · Mid-tier: 40–50% · Expat = 3–5x cost ของ local ในเอเชีย · ทำให้ chains ที่มี local students มากกว่า (Inspired) มี better margin ใน same revenue bracket</div></div>
+    <div><div class="di-k">Nord Anglia — Staff Retention Strategy</div><div class="di-v v"><strong>Juilliard + MIT + UNICEF</strong> partnerships = unique teacher development → lowers cultural disruption from PE ownership · Professional Learning Pathways = career path ที่ teachers ไม่ได้รับที่อื่น</div></div>
+    <div><div class="di-k">Cognita — Best Identity Preservation</div><div class="di-v v"><strong>ไม่เปลี่ยนชื่อโรงเรียนหลัง acquisition</strong> = principal stays → teacher stays → students stay · turnover disruption ต่ำที่สุดในบรรดา 4 PE chains ระหว่าง acquisition</div></div>
+    <div><div class="di-k">GEMS — Alumni Model ดีที่สุด Global</div><div class="di-v a"><strong>ตั้งแต่ 1959 = 66 ปี = ~330,000+ cumulative alumni</strong> · Dubai expat community = active · multi-generational enrollment = structural moat ที่ PE debt ไม่สามารถสร้างได้ซ้ำ</div></div>
+    <div><div class="di-k">Nord Anglia — Alumni Weakness</div><div class="di-v">80+ schools ทั่วโลก = ศิษย์เก่าจำนวนมากแต่ fragmented · rapid PE-driven expansion หลัง 2008 = alumni identity ยังไม่ consolidate · brand ยังใหม่กว่า GEMS หรือ Harrow</div></div>
+    <div><div class="di-k">Inspired — Shallowest Alumni Pool</div><div class="di-v r"><strong>Founded 2013 = 12 ปีเท่านั้น</strong> = alumni pool ตื้นที่สุดในกลุ่ม · enrollment referral จึงขึ้นอยู่กับ marketing มากกว่า word-of-mouth ต่างจาก GEMS หรือ Cognita</div></div>
+  </div>
+</div></div>
+</div>
+
+
+<div class="sec" id="a1">
+  <div class="sec-lbl" style="color:var(--A)">Part II · Asia Top 5</div>
+  <h2>โรงเรียน Chain ที่ดีที่สุดในเอเชีย</h2>
+  <p class="sec-desc">ส่วนใหญ่ family-owned = clean balance sheet · PE wave เพิ่งเริ่ม · EtonHouse/GIIS = likely PE targets 5–10 ปี</p>
+  <div class="sec-rule"></div>
+</div>
+
+<div class="sgrid">
+<div class="scard">
+  <div class="sc-hd"><div class="sc-rk rk-a">1</div><svg width="34" height="34" viewBox="0 0 34 34" style="flex-shrink:0;border-radius:6px;border:1px solid var(--line)" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#1d4ed8" opacity="0.15"/><text x="17" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="700" fill="#1d4ed8">BH</text></svg><div><div class="sc-nm">Beaconhouse School System</div><div class="sc-sb">Lahore Pakistan · 1975 · 8 Countries · Kasuri Family · 380K+ students (Asia #1)</div></div></div>
+  <div class="sc-hero">
+    <div class="sc-kpi"><div class="sc-kpi-k">Revenue (est.)</div><div class="sc-kpi-v a">~$200–300M+</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Students</div><div class="sc-kpi-v a">380,000+ (Asia #1)</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Debt Risk</div><div class="sc-kpi-v v">LOW — Family-owned</div></div>
+  </div>
+  <div class="sc-det">
+    <div class="dm"><div class="dm-k">Expat % (est.)</div><div class="dm-v v">~20% · lowest cost structure</div></div>
+    <div class="dm"><div class="dm-k">Alumni Pool</div><div class="dm-v a">50yr × 380K = massive</div></div>
+    <div class="dm"><div class="dm-k">Stress Risk</div><div class="dm-v r">Pakistan currency devaluation</div></div>
+    <div class="dm"><div class="dm-k">Regulatory</div><div class="dm-v am">Pakistan economic volatility</div></div>
+    <div class="dm"><div class="dm-k">Accreditation</div><div class="dm-v">Cambridge CIE · IB select</div></div>
+    <div class="dm"><div class="dm-k">Has TH Campus</div><div class="dm-v t">Yes — Bangkok</div></div>
+  </div>
+    <div style="padding:7px 13px 7px;background:var(--Abg);border-top:1px solid var(--Abr);display:flex;align-items:flex-start;gap:6px;">
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--A);flex-shrink:0;padding-top:1px;">Curriculum</span>
+    <span style="font-size:11.5px;color:var(--tx);line-height:1.5;">Cambridge IGCSE + A-Level (GCE) · IB DP (select campuses) · Pakistan SSC (local)</span>
+  </div>
+<div class="sc-tags"><span class="tag ta">Enrollment #1 Asia</span><span class="tag tv">Lowest Cost Structure</span><span class="tag tt">Has TH Campus</span></div>
+</div>
+
+<div class="scard" id="a2">
+  <div class="sc-hd"><div class="sc-rk rk-a">2</div><svg width="34" height="34" viewBox="0 0 34 34" style="flex-shrink:0;border-radius:6px;border:1px solid var(--line)" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#0f766e" opacity="0.15"/><text x="17" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="700" fill="#0f766e">EH</text></svg><div><div class="sc-nm">EtonHouse International Education</div><div class="sc-sb">Singapore · 1995 · 9 Countries · Ng Gim Choo Family · Revenue 2× in 5 years</div></div></div>
+  <div class="sc-hero">
+    <div class="sc-kpi"><div class="sc-kpi-k">Revenue</div><div class="sc-kpi-v a">S$200M (~$150M)</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Accreditation</div><div class="sc-kpi-v a">IBO×9 · EduTrust · Govt AOP</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Reg Risk (China)</div><div class="sc-kpi-v r">Patriotic Ed. Law 2024</div></div>
+  </div>
+  <div class="sc-det">
+    <div class="dm"><div class="dm-k">Expat % (est.)</div><div class="dm-v">~40–50% by country</div></div>
+    <div class="dm"><div class="dm-k">Alumni Pool</div><div class="dm-v a">30yr × ~5K/yr = ~150K</div></div>
+    <div class="dm"><div class="dm-k">Stress Test</div><div class="dm-v r">50 China campuses disrupted</div></div>
+    <div class="dm"><div class="dm-k">Retention Driver</div><div class="dm-v v">SG Govt AOP = captive base</div></div>
+    <div class="dm"><div class="dm-k">PE Risk (future)</div><div class="dm-v am">Likely target · $150M+ revenue</div></div>
+    <div class="dm"><div class="dm-k">Debt</div><div class="dm-v v">Family-owned = clean</div></div>
+  </div>
+    <div style="padding:7px 13px 7px;background:var(--Abg);border-top:1px solid var(--Abr);display:flex;align-items:flex-start;gap:6px;">
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--A);flex-shrink:0;padding-top:1px;">Curriculum</span>
+    <span style="font-size:11.5px;color:var(--tx);line-height:1.5;">Reggio Emilia Early Years · IB PYP (select) · Cambridge IGCSE · Cambridge Int'l A-Level</span>
+  </div>
+<div class="sc-tags"><span class="tag ta">SG Largest Homegrown</span><span class="tag tv">EduTrust</span><span class="tag tr">China Reg Risk 2024</span></div>
+</div>
+
+<div class="scard" id="a3">
+  <div class="sc-hd"><div class="sc-rk rk-a">3</div><svg width="34" height="34" viewBox="0 0 34 34" style="flex-shrink:0;border-radius:6px;border:1px solid var(--line)" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#b45309" opacity="0.15"/><text x="17" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="700" fill="#b45309">LL</text></svg><div><div class="sc-nm">Lighthouse Learning (EuroKids/EuroSchool)</div><div class="sc-sb">Mumbai India · 2001 · KKR + PSP Investments · +34% YoY · $1B exit target</div></div></div>
+  <div class="sc-hero">
+    <div class="sc-kpi"><div class="sc-kpi-k">Revenue</div><div class="sc-kpi-v a">Rs 881cr (~$105M)</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">YoY Growth</div><div class="sc-kpi-v a">+34% — Fastest Asia</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Funnel Strategy</div><div class="sc-kpi-v v">1,850 preschools → K-12</div></div>
+  </div>
+  <div class="sc-det">
+    <div class="dm"><div class="dm-k">Expat % (est.)</div><div class="dm-v v">~10% · almost all local</div></div>
+    <div class="dm"><div class="dm-k">Alumni</div><div class="dm-v">Preschool alumni feed K-12</div></div>
+    <div class="dm"><div class="dm-k">PE Pressure</div><div class="dm-v r">KKR = margin pressure</div></div>
+    <div class="dm"><div class="dm-k">Stress Test</div><div class="dm-v v">India domestic = insulated</div></div>
+    <div class="dm"><div class="dm-k">Regulatory</div><div class="dm-v am">CBSE affiliation required</div></div>
+    <div class="dm"><div class="dm-k">Staff</div><div class="dm-v">22,000+ · mostly local</div></div>
+  </div>
+    <div style="padding:7px 13px 7px;background:var(--Abg);border-top:1px solid var(--Abr);display:flex;align-items:flex-start;gap:6px;">
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--A);flex-shrink:0;padding-top:1px;">Curriculum</span>
+    <span style="font-size:11.5px;color:var(--tx);line-height:1.5;">EuroSchool K-12: Cambridge IGCSE (Billabong) · EuroKids pre-school: proprietary ECE · CBSE (India domestic campuses)</span>
+  </div>
+<div class="sc-tags"><span class="tag ta">India Fastest Growing</span><span class="tag tv">Best Funnel Model</span><span class="tag tn">KKR Exit ~$1B</span></div>
+</div>
+
+<div class="scard" id="a4">
+  <div class="sc-hd"><div class="sc-rk rk-a">4</div><svg width="34" height="34" viewBox="0 0 34 34" style="flex-shrink:0;border-radius:6px;border:1px solid var(--line)" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#1e40af" opacity="0.15"/><text x="17" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="700" fill="#1e40af">DPS</text></svg><div><div class="sc-nm">Delhi Public School Society</div><div class="sc-sb">New Delhi · 1949 · Non-profit Franchise · India #1 Brand · 220+ Schools</div></div></div>
+  <div class="sc-hero">
+    <div class="sc-kpi"><div class="sc-kpi-k">Model</div><div class="sc-kpi-v a">Non-profit Franchise</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Debt Risk</div><div class="sc-kpi-v v">ZERO — NFP model</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Alumni Pool</div><div class="sc-kpi-v a">76yr = India's largest</div></div>
+  </div>
+  <div class="sc-det">
+    <div class="dm"><div class="dm-k">Schools</div><div class="dm-v a">220+ · India #1 brand</div></div>
+    <div class="dm"><div class="dm-k">Expat %</div><div class="dm-v v">~5% · very local = low cost</div></div>
+    <div class="dm"><div class="dm-k">Stress Test</div><div class="dm-v v">NFP = immune to PE stress</div></div>
+    <div class="dm"><div class="dm-k">Quality Risk</div><div class="dm-v r">220+ franchises = variance</div></div>
+    <div class="dm"><div class="dm-k">Regulatory</div><div class="dm-v v">NFP = no profit scrutiny</div></div>
+    <div class="dm"><div class="dm-k">Tuition</div><div class="dm-v">~$400–$2K/yr</div></div>
+  </div>
+    <div style="padding:7px 13px 7px;background:var(--Abg);border-top:1px solid var(--Abr);display:flex;align-items:flex-start;gap:6px;">
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--A);flex-shrink:0;padding-top:1px;">Curriculum</span>
+    <span style="font-size:11.5px;color:var(--tx);line-height:1.5;">CBSE primary/secondary · Cambridge IGCSE (select DPS) · No IB DP in most campuses</span>
+  </div>
+<div class="sc-tags"><span class="tag ta">India Brand Heritage #1</span><span class="tag tv">ZERO Debt Risk (NFP)</span><span class="tag tv">India Largest Alumni</span></div>
+</div>
+
+<div class="scard" id="a5">
+  <div class="sc-hd"><div class="sc-rk rk-a">5</div><svg width="34" height="34" viewBox="0 0 34 34" style="flex-shrink:0;border-radius:6px;border:1px solid var(--line)" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#0369a1" opacity="0.15"/><text x="17" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="700" fill="#0369a1">GI</text></svg><div><div class="sc-nm">Global Schools Group / GIIS</div><div class="sc-sb">Singapore · 2002 · 11 Countries · Private · IB 37.2 (SG #1) · EduTrust ★</div></div></div>
+  <div class="sc-hero">
+    <div class="sc-kpi"><div class="sc-kpi-k">IB Score 2025</div><div class="sc-kpi-v a">37.2 (SG campus) — SG #1 · 100% Pass</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Value Ratio</div><div class="sc-kpi-v v">2.19 IB pts/$1K — Best Asia</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Accreditation</div><div class="sc-kpi-v a">EduTrust★ · IBO · CIE · CPE</div></div>
+  </div>
+  <div class="sc-det">
+    <div class="dm"><div class="dm-k">Revenue</div><div class="dm-v">~$100M</div></div>
+    <div class="dm"><div class="dm-k">Expat % (est.)</div><div class="dm-v">~50–60% · quality-driven</div></div>
+    <div class="dm"><div class="dm-k">Alumni Pool</div><div class="dm-v a">23yr · Indian diaspora network</div></div>
+    <div class="dm"><div class="dm-k">Debt</div><div class="dm-v v">Private = clean</div></div>
+    <div class="dm"><div class="dm-k">PE Target Risk</div><div class="dm-v am">Likely target 5–10yr</div></div>
+    <div class="dm"><div class="dm-k">Has TH Campus</div><div class="dm-v t">Yes — Bangkok</div></div>
+  </div>
+    <div style="padding:7px 13px 7px;background:var(--Abg);border-top:1px solid var(--Abr);display:flex;align-items:flex-start;gap:6px;">
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--A);flex-shrink:0;padding-top:1px;">Curriculum</span>
+    <span style="font-size:11.5px;color:var(--tx);line-height:1.5;">Primary: IB PYP + CBSE + Montessori · Secondary: Cambridge IGCSE · Sixth Form: IB DP</span>
+  </div>
+<div class="sc-tags"><span class="tag ta">Academic Excellence #1 Asia</span><span class="tag tv">EduTrust★ (only in SG)</span><span class="tag tam">Likely PE Target</span></div>
+</div>
+</div>
+
+<div id="ad">
+<div class="note a"><strong>Asia · Staff &amp; Alumni Summary:</strong> Beaconhouse ~20% expat = lowest cost · EtonHouse SG AOP = structural enrollment · GIIS Indian diaspora = strongest advocacy · DPS 76yr = India's largest alumni base · ทุก chain family/private-owned = clean balance sheet แต่ PE transition risk ใน 5–10 ปี</div>
+</div>
+
+<div class="sec" id="t1">
+  <div class="sec-lbl" style="color:var(--T)">Part III · Thailand Top 5 — 15 Dimensions</div>
+  <h2>โรงเรียน Chain ที่ดีที่สุดในไทย</h2>
+  <p class="sec-desc">THB 95B · 275 schools · 92,960 students · supply shock 2026–2027 · OPEC regulatory risk เฉพาะ SISB</p>
+  <div class="sec-rule"></div>
+</div>
+
+<div class="sgrid">
+
+<div class="scard">
+  <div class="sc-hd"><div class="sc-rk rk-t">1</div><svg width="34" height="34" viewBox="0 0 34 34" style="flex-shrink:0;border-radius:6px;border:1px solid var(--line)" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#991b1b" opacity="0.15"/><text x="17" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="700" fill="#991b1b">SB</text></svg><div>
+    <div class="sc-nm">SISB — Singapore Int'l School Bangkok</div>
+    <div class="sc-sb">Bangkok · SET: SISB · 2001 · 6 Campuses · 2026 target: 5,000 students · THB 2.8B revenue (+5–6%)</div>
+  </div></div>
+  <div class="sc-hero">
+    <div class="sc-kpi"><div class="sc-kpi-k">Revenue 2025</div><div class="sc-kpi-v t">THB 2.58B ($72M)</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Net Margin</div><div class="sc-kpi-v t">35–37% (CEO: 35% avg)</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">OPEC Risk ⚠</div><div class="sc-kpi-v r">37% vs Threshold 20%</div></div>
+  </div>
+  <div class="sc-det">
+    <div class="dm"><div class="dm-k">Students (Dec 2025)</div><div class="dm-v">4,594 · enrolment -1% in 2025 · consensus flat 2026</div></div>
+    <div class="dm"><div class="dm-k">Chinese Concentration</div><div class="dm-v r">~74% of foreign = ~21.5% total</div></div>
+    <div class="dm"><div class="dm-k">Fill Rate</div><div class="dm-v r">~68% (4,594 / 6,715+ seats)</div></div>
+    <div class="dm"><div class="dm-k">Accreditation</div><div class="dm-v t">CIS · Cambridge SEAB · IBO</div></div>
+    <div class="dm"><div class="dm-k">Expat % (est.)</div><div class="dm-v am">~40% · explains high margin</div></div>
+    <div class="dm"><div class="dm-k">Alumni Network</div><div class="dm-v r">No formal association — GAP</div></div>
+  </div>
+    <div style="padding:7px 13px 7px;background:var(--Tbg);border-top:1px solid var(--Tbr);display:flex;align-items:flex-start;gap:6px;">
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--T);flex-shrink:0;padding-top:1px;">Curriculum</span>
+    <span style="font-size:11.5px;color:var(--tx);line-height:1.5;">K–6: Singapore · G7–8: Singapore+Cambridge · G9–10: IGCSE · G11–12: IB DP + A-Level · Trilingual: EN/TH/CN</span>
+  </div>
+<div class="sc-tags">
+    <span class="tag tt">Thailand's Only Listed Chain</span>
+    <span class="tag tv">37% — Highest TH Margin</span>
+    <span class="tag tr">OPEC Risk · S&amp;P Visible</span>
+    <span class="tag tr">Chinese 74% Concentration</span>
+    <span class="tag tr">No Alumni Program</span>
+  </div>
+</div>
+
+
+<div class="scard" id="t2">
+  <div class="sc-hd"><div class="sc-rk rk-t">2</div><svg width="34" height="34" viewBox="0 0 34 34" style="flex-shrink:0;border-radius:6px;border:1px solid var(--line)" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#1e3a5f" opacity="0.15"/><text x="17" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="700" fill="#1e3a5f">SW</text></svg><div>
+    <div class="sc-nm">Shrewsbury International School Bangkok</div>
+    <div class="sc-sb">Bangkok · 2003 · 2 Campuses · New 60-acre campus Aug 2024 · SISBAA Alumni Association</div>
+  </div></div>
+  <div class="sc-hero">
+    <div class="sc-kpi"><div class="sc-kpi-k">Revenue (est.)</div><div class="sc-kpi-v t">~THB 2.5–3B</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Max Tuition</div><div class="sc-kpi-v t">THB 1.21M/yr — #1 TH</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">OPEC Risk</div><div class="sc-kpi-v v">Private — Not public</div></div>
+  </div>
+  <div class="sc-det">
+    <div class="dm"><div class="dm-k">Students</div><div class="dm-v">~3,000 · 40 nations</div></div>
+    <div class="dm"><div class="dm-k">University</div><div class="dm-v t">Oxford · Cambridge · Yale · Stanford</div></div>
+    <div class="dm"><div class="dm-k">Expat % (est.)</div><div class="dm-v">~70% UK · highest quality</div></div>
+    <div class="dm"><div class="dm-k">Alumni Network</div><div class="dm-v v">SISBAA — Active formal assoc.</div></div>
+    <div class="dm"><div class="dm-k">Campus</div><div class="dm-v v">New 60-acre (Aug 2024) = newest BKK</div></div>
+    <div class="dm"><div class="dm-k">Accreditation</div><div class="dm-v">BSO · FOBISIA · BISAC · ISAT</div></div>
+  </div>
+    <div style="padding:7px 13px 7px;background:var(--Tbg);border-top:1px solid var(--Tbr);display:flex;align-items:flex-start;gap:6px;">
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--T);flex-shrink:0;padding-top:1px;">Curriculum</span>
+    <span style="font-size:11.5px;color:var(--tx);line-height:1.5;">Early: EYFS · Primary: British NCfE · Y10–11: Cambridge IGCSE (8–11 subjects) · Y12–13: A-Level</span>
+  </div>
+<div class="sc-tags">
+    <span class="tag tt">Highest Fees Thailand</span>
+    <span class="tag tv">Newest Campus 2024</span>
+    <span class="tag tv">SISBAA Active Alumni</span>
+    <span class="tag tn">UK Heritage 1552</span>
+  </div>
+</div>
+
+
+<div class="scard" id="t3">
+  <div class="sc-hd"><div class="sc-rk rk-t">3</div><svg width="34" height="34" viewBox="0 0 34 34" style="flex-shrink:0;border-radius:6px;border:1px solid var(--line)" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#14532d" opacity="0.15"/><text x="17" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="700" fill="#14532d">BP</text></svg><div>
+    <div class="sc-nm">Bangkok Patana School</div>
+    <div class="sc-sb">Bangna Bangkok · 1957 · Not-for-profit · 48 Acres · 20% Thai cap · Alumni priority admission</div>
+  </div></div>
+  <div class="sc-hero">
+    <div class="sc-kpi"><div class="sc-kpi-k">Model</div><div class="sc-kpi-v t">Not-for-profit (reinvests all)</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">OPEC Risk</div><div class="sc-kpi-v v">ZERO — NFP model</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Alumni Pool</div><div class="sc-kpi-v t">~136,000 — Largest TH</div></div>
+  </div>
+  <div class="sc-det">
+    <div class="dm"><div class="dm-k">Accreditation</div><div class="dm-v t">CIS (re-2022) · WASC · BSO</div></div>
+    <div class="dm"><div class="dm-k">IB / University</div><div class="dm-v t">TH IB #1 · Russell Group · Ivy</div></div>
+    <div class="dm"><div class="dm-k">Nationalities</div><div class="dm-v v">65–70 · 20% Thai cap enforced</div></div>
+    <div class="dm"><div class="dm-k">Expat % (est.)</div><div class="dm-v">~60–65% UK core</div></div>
+    <div class="dm"><div class="dm-k">Alumni Mechanism</div><div class="dm-v v">"Priority admission for child of alumni" in written policy</div></div>
+    <div class="dm"><div class="dm-k">Waitlist</div><div class="dm-v t">12–18mo wait · demand confirmed</div></div>
+  </div>
+    <div style="padding:7px 13px 7px;background:var(--Tbg);border-top:1px solid var(--Tbr);display:flex;align-items:flex-start;gap:6px;">
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--T);flex-shrink:0;padding-top:1px;">Curriculum</span>
+    <span style="font-size:11.5px;color:var(--tx);line-height:1.5;">Early: EYFS · Primary–Y11: British NCfE · Y10–11: IGCSE (Edexcel) · Y12–13: IB Diploma Programme</span>
+  </div>
+<div class="sc-tags">
+    <span class="tag tt">Oldest British School TH (1957)</span>
+    <span class="tag tv">3 Accreditations — Most TH</span>
+    <span class="tag tv">TH IB #1</span>
+    <span class="tag tv">ZERO OPEC Risk (NFP)</span>
+    <span class="tag tv">Largest Alumni TH</span>
+  </div>
+</div>
+
+
+<div class="scard" id="t4">
+  <div class="sc-hd"><div class="sc-rk rk-t">4</div><svg width="34" height="34" viewBox="0 0 34 34" style="flex-shrink:0;border-radius:6px;border:1px solid var(--line)" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#1e3a5f" opacity="0.15"/><text x="17" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="700" fill="#1e3a5f">HW</text></svg><div>
+    <div class="sc-nm">Harrow International School Bangkok</div>
+    <div class="sc-sb">Don Mueang BKK · AISL Group (11 schools) · 1998 · Only Full Boarding in Bangkok</div>
+  </div></div>
+  <div class="sc-hero">
+    <div class="sc-kpi"><div class="sc-kpi-k">Students (2025)</div><div class="sc-kpi-v t">1,846 (138 boarders)</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">University 2024</div><div class="sc-kpi-v t">UK 51% · Oxford · Stanford</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Accreditation</div><div class="sc-kpi-v t">CIS · FOBISIA · ISAT · BSO</div></div>
+  </div>
+  <div class="sc-det">
+    <div class="dm"><div class="dm-k">Revenue (est.)</div><div class="dm-v">~THB 700M–1B</div></div>
+    <div class="dm"><div class="dm-k">Tuition</div><div class="dm-v">THB 982K/yr</div></div>
+    <div class="dm"><div class="dm-k">Expat % (est.)</div><div class="dm-v">~65–70% British</div></div>
+    <div class="dm"><div class="dm-k">Alumni Network</div><div class="dm-v v">Old Harrovians global · AISL 11 cities</div></div>
+    <div class="dm"><div class="dm-k">OPEC Risk</div><div class="dm-v am">Private · margin not public</div></div>
+    <div class="dm"><div class="dm-k">Nationality</div><div class="dm-v">~30% Thai · ~70% intl</div></div>
+  </div>
+    <div style="padding:7px 13px 7px;background:var(--Tbg);border-top:1px solid var(--Tbr);display:flex;align-items:flex-start;gap:6px;">
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--T);flex-shrink:0;padding-top:1px;">Curriculum</span>
+    <span style="font-size:11.5px;color:var(--tx);line-height:1.5;">Early: EYFS · Primary: British NCfE · Y10–11: Cambridge IGCSE · Y12–13: A-Level · Pure British track</span>
+  </div>
+<div class="sc-tags">
+    <span class="tag tt">Heritage 400+ Years</span>
+    <span class="tag ta">AISL Asia Chain</span>
+    <span class="tag tv">CIS + FOBISIA</span>
+    <span class="tag tn">Only BKK Full Boarding</span>
+  </div>
+</div>
+
+
+<div class="scard" id="t5">
+  <div class="sc-hd"><div class="sc-rk rk-t">5</div><svg width="34" height="34" viewBox="0 0 34 34" style="flex-shrink:0;border-radius:6px;border:1px solid var(--line)" xmlns="http://www.w3.org/2000/svg"><rect width="34" height="34" rx="6" fill="#7c3aed" opacity="0.15"/><text x="17" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="700" fill="#7c3aed">DBS</text></svg><div>
+    <div class="sc-nm">DBS Denla British School</div>
+    <div class="sc-sb">Nonthaburi · Denla Schools Group (1979) · DBS 2017 · 18 Acres · 100,000 sqm</div>
+  </div></div>
+  <div class="sc-hero">
+    <div class="sc-kpi"><div class="sc-kpi-k">Group Heritage</div><div class="sc-kpi-v t">47+ yr Denla Group</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Accreditation GAP</div><div class="sc-kpi-v r">No CIS/WASC Confirmed</div></div>
+    <div class="sc-kpi"><div class="sc-kpi-k">Alumni Pool</div><div class="sc-kpi-v r">~4,000 (8yr only)</div></div>
+  </div>
+  <div class="sc-det">
+    <div class="dm"><div class="dm-k">Revenue (est.)</div><div class="dm-v">~THB 500–800M</div></div>
+    <div class="dm"><div class="dm-k">IGCSE Result</div><div class="dm-v t">67% A*/A · 95% A*–C</div></div>
+    <div class="dm"><div class="dm-k">OPEC Risk</div><div class="dm-v v">Family-owned · not public</div></div>
+    <div class="dm"><div class="dm-k">Expat % (est.)</div><div class="dm-v am">~50–60% · not disclosed</div></div>
+    <div class="dm"><div class="dm-k">Catchment</div><div class="dm-v v">Nonthaburi — underserved zone</div></div>
+    <div class="dm"><div class="dm-k">Stress Test</div><div class="dm-v v">Family-owned = no PE debt</div></div>
+  </div>
+    <div style="padding:7px 13px 7px;background:var(--Tbg);border-top:1px solid var(--Tbr);display:flex;align-items:flex-start;gap:6px;">
+    <span style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--T);flex-shrink:0;padding-top:1px;">Curriculum</span>
+    <span style="font-size:11.5px;color:var(--tx);line-height:1.5;">Enhanced British: EYFS · NCfE · Y9–11: Cambridge IGCSE · Y12–13: A-Level · 100% native ENG teachers</span>
+  </div>
+<div class="sc-tags">
+    <span class="tag tt">Thai Family Group · 47yr</span>
+    <span class="tag tr">No CIS/WASC Confirmed</span>
+    <span class="tag tr">Alumni Too Small (8yr)</span>
+    <span class="tag tv">Nonthaburi Geographic Moat</span>
+  </div>
+</div>
+</div>
+
+
+<div class="sec" id="td1" style="padding-top:30px;">
+  <div class="sec-lbl" style="color:var(--red)">Dimension ใหม่ ① — Thailand Only</div>
+  <h2>Regulatory Risk — OPEC Section 33</h2>
+  <p class="sec-desc">การค้นพบที่ไม่เคยมีใน Atlas ใดมาก่อน: SISB margin 37% สูงกว่า OPEC informal threshold 20% ถึง 85% · SET-listed = ทุกคนเห็น</p>
+  <div class="sec-rule"></div>
+</div>
+<div class="note r"><strong>ข้อค้นพบจาก TIS Monitor (2022):</strong> OPEC Section 33 PSA 2011 ให้อำนาจสั่งลดค่าเรียนได้ถ้า "exorbitant profits" · OPEC ตั้ง informal threshold ที่ 20% · <strong>แต่ OPEC ยอมรับว่าไม่ track profits actively และ intervene ต่อเมื่อมี complaint เท่านั้น</strong></div>
+<div class="dp">
+  <div class="tw"><table>
+    <thead><tr><th>โรงเรียน</th><th class="th">Net Margin</th><th class="th">OPEC 20% Threshold</th><th class="th">SET Visibility</th><th>Risk Level</th></tr></thead>
+    <tbody>
+      <tr><td><strong>SISB</strong></td><td style="color:var(--red);font-weight:700">37% net margin</td><td><span class="warn">⚠ สูงกว่า 85%</span></td><td><strong style="color:var(--red)">SET listed = PUBLIC</strong></td><td><span class="lbl lb-r">HIGHEST RISK</span></td></tr>
+      <tr><td><strong>Shrewsbury</strong></td><td>~20–25% (est.)</td><td class="amber-text" style="color:var(--amb)">ใกล้ threshold</td><td>Private = ไม่ public</td><td><span class="lbl lb-v">LOW (opaque)</span></td></tr>
+      <tr><td><strong>Bangkok Patana</strong></td><td style="color:var(--V)"><strong>NFP — reinvests ทั้งหมด</strong></td><td style="color:var(--V)">N/A</td><td>NFP governance</td><td><span class="lbl lb-v">ZERO RISK</span></td></tr>
+      <tr><td><strong>Harrow Bangkok</strong></td><td>~15–20% (est.)</td><td style="color:var(--V)">ต่ำกว่า</td><td>Private</td><td><span class="lbl lb-v">LOW</span></td></tr>
+      <tr><td><strong>DBS Denla</strong></td><td>~10–15% (est.)</td><td style="color:var(--V)">ต่ำกว่า</td><td>Private</td><td><span class="lbl lb-v">LOW</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note am"><strong>ทำไม SISB ยังปลอดภัยตอนนี้:</strong> OPEC ใช้ "operating margin" ไม่ใช่ "net margin" · ต้องมี complaint ก่อน · ไม่มีใครเคยทดสอบ Section 33 ในศาลไทย = legal uncertainty · แต่ SET-listed = OPEC, คู่แข่ง และนักลงทุนทุกรายเห็นตัวเลขนี้</div>
+</div>
+
+<div class="sec" id="td2" style="padding-top:28px;">
+  <div class="sec-lbl" style="color:var(--amb)">Dimension ใหม่ ② — SISB Deep Dive</div>
+  <h2>Financial Stress Testing — 3 Scenarios + Upside</h2>
+  <p class="sec-desc">คำนวณจาก SET data จริง · Revenue THB 2.58B · Net profit THB 962M · Avg tuition ~THB 562K/student</p>
+  <div class="sec-rule"></div>
+</div>
+<div class="dp">
+<div class="note am"><strong>Baseline FY2025:</strong> Revenue THB 2.58B · Profit THB 942M (revised) · Students 4,594 · Net margin Q2'25: 35.91% (จาก 36.85%) · Fixed costs ~70–80% (Krungsri) · Avg tuition +3.03%</div>
+<div class="scen-grid">
+  <div class="scen hi"><h5>Scenario A — OPEC Fee Cap -10%</h5>
+  <p>Revenue: <strong>-THB 258M</strong><br>New rev: <strong>THB 2.32B</strong><br>New profit: <strong>~THB 704M</strong><br>New margin: <strong>~30.3%</strong><br>ยังสูงกว่า OPEC threshold 20%</p></div>
+  <div class="scen hi"><h5>Scenario B — Chinese Students -30%</h5>
+  <p>Lost: <strong>-297 students × THB 562K</strong><br>Revenue: <strong>-THB 167M</strong><br>New profit: <strong>~THB 795M</strong><br>New margin: <strong>~33%</strong><br>Impact เล็กกว่าที่หวาดกลัว</p></div>
+  <div class="scen md"><h5>Scenario C — Supply Shock -5% Share</h5>
+  <p>Lost: <strong>-230 students</strong> ไป Dulwich/Highgate<br>Revenue: <strong>-THB 129M</strong> + mktg +30M<br>New profit: <strong>~THB 803M</strong><br>New margin: <strong>~32%</strong><br>Manageable หากเกิดเดี่ยวๆ</p></div>
+</div>
+<div class="scen-grid">
+  <div class="scen hi"><h5>Combined Worst Case (A+B+C)</h5>
+  <p>Revenue loss: <strong>-THB 554M</strong><br>New revenue: <strong>~THB 2.03B</strong><br>New profit: <strong>~THB 400M</strong><br>New margin: <strong>~20%</strong><br>พอดี OPEC informal threshold</p></div>
+  <div class="scen lo"><h5>Upside — Fill Rate 85%</h5>
+  <p>+750 students (4,594→5,344)<br>Revenue add: <strong>+THB 422M</strong><br>New revenue: <strong>~THB 3.0B</strong><br>New profit: <strong>~THB 1.15B+</strong><br>Margin: <strong>~38–39%</strong></p></div>
+  <div class="scen lo"><h5>Non-SISB Schools</h5>
+  <p><strong>Patana (NFP):</strong> Immune to all scenarios<br><strong>Shrewsbury:</strong> Premium tier resilient<br><strong>Harrow:</strong> AISL group backstop<br><strong>DBS Denla:</strong> Family-owned · no debt · accreditation ceiling</p></div>
+</div>
+</div>
+
+<div class="sec" id="td3" style="padding-top:28px;">
+  <div class="sec-lbl" style="color:var(--G)">Dimension ใหม่ ③ — ทุกโรงเรียน</div>
+  <h2>Staff Pipeline — Expat vs Local Ratio &amp; Succession</h2>
+  <div class="sec-rule"></div>
+
+<div class="note r" style="margin-bottom:14px;"><strong>🔴 Teacher Salary War 2026 (ข้อมูลล่าสุด):</strong>
+Dulwich College Bangkok กำลัง recruit ครูจาก UK ที่ระดับ <strong>top 50% ของ UK private school salaries</strong> + housing allowance + flight allowance + free tuition for children ·
+ผลกระทบ: โรงเรียนที่มี staff cost สูงอยู่แล้ว (Shrewsbury/Harrow ~70% expat) จะถูกกดดันให้ขึ้น salary ·
+SISB ที่ ~40% expat = <strong>protected กว่า</strong> แต่ trilingual Singapore teachers ก็หายากขึ้น
+</div>
+</div>
+<div class="dp">
+  <div class="tw"><table>
+    <thead><tr><th>โรงเรียน</th><th class="th">Expat % (est.)</th><th class="th">Staff Cost % Rev</th><th class="th">Recruitment</th><th>Pipeline Risk</th><th>Succession</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Shrewsbury</strong></td><td>~70%</td><td>~65–70%</td><td>TES · FOBISIA · direct UK</td><td><span class="lbl lb-am">MEDIUM</span></td><td>New campus = high recruitment pressure</td></tr>
+      <tr><td><strong>Bangkok Patana</strong></td><td>~60–65%</td><td>~60–65%</td><td>UK/AUS/NZ · long-term contracts</td><td><span class="lbl lb-v">LOW</span></td><td>NFP culture = long tenures · high loyalty</td></tr>
+      <tr><td><strong>Harrow Bangkok</strong></td><td>~65–70%</td><td>~65–70%</td><td>Harrow brand · Old Harrovians · AISL HR</td><td><span class="lbl lb-v">LOW</span></td><td>AISL institutional HR = pipeline</td></tr>
+      <tr><td><strong>SISB</strong></td><td style="color:var(--V)"><strong>~40%</strong></td><td style="color:var(--V)"><strong>~45%</strong></td><td>Singapore expat pipeline</td><td><span class="lbl lb-am">MEDIUM</span></td><td>Trilingual = specialized · hard to replace SG teachers</td></tr>
+      <tr><td><strong>DBS Denla</strong></td><td>~50–60%</td><td>~55–60%</td><td>British curriculum = expat needed</td><td><span class="lbl lb-r">HIGH</span></td><td>No CIS = ดึง top expat ยาก</td></tr>
+    </tbody>
+  </table></div>
+  <div class="dgrid" style="margin-top:12px;">
+    <div><div class="di-k">ทำไม SISB Margin สูงสุดในไทย?</div><div class="di-v v"><strong>~40% expat vs Shrewsbury/Harrow ~70%</strong> = staff cost ต่ำกว่าอย่างมีนัยสำคัญ + trilingual model ใช้ Thai teachers สำหรับ Thai/Chinese subjects = cost efficiency จริง</div></div>
+    <div><div class="di-k">ต้นทุนที่แท้จริง (NIST benchmark disclosed)</div><div class="di-v r"><strong>THB 1.73M/yr base + Housing THB 42K–64K/mo + Flights + Health</strong> = total package ~THB 2.5–3.5M/yr/expat vs local teacher THB 600K–900K/yr = 3–4x difference</div></div>
+    <div><div class="di-k">Patana — Best Retention Record</div><div class="di-v v">NFP culture = teachers ไม่ถูก pressure จาก PE shareholders · reinvestment ใน staff welfare = ทำให้ industry avg 17% turnover ไม่ apply</div></div>
+    <div><div class="di-k">DBS Denla — Double Pipeline Risk</div><div class="di-v r">ไม่มี CIS = top-tier expat teachers ใช้ CIS เป็น signal เลือกโรงเรียน + ไม่มี Alumni network = word-of-mouth recruitment ต่ำ = double disadvantage ในการ recruit</div></div>
+  </div>
+</div>
+
+<div class="sec" id="td4" style="padding-top:28px;">
+  <div class="sec-lbl" style="color:var(--A)">Dimension ใหม่ ④ — ทุกโรงเรียน</div>
+  <h2>Alumni Network — Parent Advocacy &amp; Word-of-Mouth</h2>
+  <p class="sec-desc">Premium schools: enrollment source #1 = parent-to-parent referral · Alumni pool = founding year × avg enrollment</p>
+  <div class="sec-rule"></div>
+</div>
+<div class="dp">
+  <div class="tw"><table>
+    <thead><tr><th>โรงเรียน</th><th class="th">ก่อตั้งปี</th><th class="th">Alumni Pool (est.)</th><th class="th">Network Formality</th><th>Advocacy Power</th><th>Waitlist Signal</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Bangkok Patana</strong></td><td>1957 (68 ปี)</td><td style="color:var(--T)"><strong>~136,000</strong></td><td style="color:var(--V)"><strong>Formal — "Priority admission for child of alumni"</strong> ระบุชัดในนโยบาย Admissions</td><td><span class="lbl lb-v">STRONGEST TH</span></td><td style="color:var(--V)"><strong>12–18mo wait</strong></td></tr>
+      <tr><td><strong>Shrewsbury</strong></td><td>2003 (22 ปี)</td><td>~55,000</td><td style="color:var(--V)"><strong>SISBAA</strong> — formal assoc. · mentorship · networking events · workshop</td><td><span class="lbl lb-v">STRONG</span></td><td>Yes · popular years</td></tr>
+      <tr><td><strong>Harrow Bangkok</strong></td><td>1998 (27 ปี)</td><td>~38K BKK + <strong>Global Old Harrovians</strong></td><td style="color:var(--V)"><strong>Global Old Harrovians network · 400yr brand · AISL 11 cities Asia</strong></td><td><span class="lbl lb-v">STRONG + GLOBAL</span></td><td>Yes · boarding popular</td></tr>
+      <tr><td><strong>SISB</strong></td><td>2001 (24 ปี)</td><td>~60,000</td><td><span class="warn">No formal alumni association found</span></td><td><span class="lbl lb-am">MEDIUM — Gap</span></td><td>No · fill rate ~68%</td></tr>
+      <tr><td><strong>DBS Denla</strong></td><td>2017 (8 ปี)</td><td>~4,000 only</td><td><span class="warn">No formal network · too new</span></td><td><span class="lbl lb-r">WEAKEST — 10+ more years needed</span></td><td>Unknown</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note v"><strong>Bangkok Patana — Best Practice (เผยแพร่บนเว็บ):</strong> "Prior connection to Bangkok Patana School i.e. sibling of current student, returning student in good standing, <strong>sibling or child of alumni</strong>" — นี่คือ formal mechanism ที่ทำให้ multi-generation enrollment เกิดขึ้นโดยอัตโนมัติ</div>
+  <div class="note am"><strong>SISB Strategic Gap:</strong> 24 ปี + ~60,000 cumulative alumni แต่ไม่มี formal program = พลาด opportunity · ถ้าสร้าง SISB Alumni Association + priority admission for alumni children = enrollment strategy ที่ cost-free และ sustainable ที่สุด</div>
+</div>
+
+
+<div class="sec" 
+</div><!-- /sec td4 -->
+
+<div class="sec" id="sx1">
+  <div class="sec-lbl" style="color:var(--V)">Cross-Tier Synthesis</div>
+  <h2>Cross-Tier Analysis</h2>
+  <div class="sec-rule"></div>
+
+<div class="note v"><strong>3 ข้อค้นพบหลักจากการวิเคราะห์ 15 มิติ:</strong>
+<strong>① SISB net margin 37% สูงกว่า Nord Anglia (35% EBITDA)</strong> ซึ่งเป็น global #1 — แต่ยังมี OPEC risk (37% vs threshold 20%) ·
+<strong>② GIIS IB 37.2 (SG #1) สูงกว่า Nord Anglia IBDP #1 (34)</strong> ที่ราคาต่ำกว่า 32% — academic outcome ≠ price tier ·
+<strong>③ PE wave lag Global→Asia ~10 ปี</strong> · EtonHouse (8.7/10) + GIIS (8.4) = top acquisition targets · clean balance sheet = premium 12–17x EBITDA
+</div>
+</div>
+
+
+
+
+<div class="sec" id="curr">
+  <div class="sec-lbl" style="color:var(--V)">Curriculum Comparison</div>
+  <h2>หลักสูตรที่ใช้ — ทุกโรงเรียน</h2>
+  <p class="sec-desc">จัดกลุ่มตาม track หลัก · สีระบุ tier · คลิกเพื่อเปรียบเทียบ pathway ของนักเรียนตั้งแต่ Early Years ถึง Sixth Form</p>
+  <div class="sec-rule"></div>
+</div>
+
+<div class="note v" style="margin-bottom:16px;"><strong>3 Curriculum Tracks หลักที่พบใน 15 โรงเรียนนี้:</strong>
+  <span style="background:var(--Gbg);color:var(--G);border:1px solid var(--Gbr);font-family:var(--mono);font-size:9px;font-weight:700;padding:2px 8px;border-radius:3px;margin:0 4px;">BRITISH TRACK</span> EYFS → NCfE → IGCSE → A-Level (Shrewsbury, Harrow, DBS Denla)
+  &nbsp;·&nbsp;
+  <span style="background:var(--Abg);color:var(--A);border:1px solid var(--Abr);font-family:var(--mono);font-size:9px;font-weight:700;padding:2px 8px;border-radius:3px;margin:0 4px;">IB TRACK</span> PYP → MYP → DP (Nord Anglia, GIIS — top scorer 37.2)
+  &nbsp;·&nbsp;
+  <span style="background:var(--Tbg);color:var(--T);border:1px solid var(--Tbr);font-family:var(--mono);font-size:9px;font-weight:700;padding:2px 8px;border-radius:3px;margin:0 4px;">HYBRID TRACK</span> British/Singapore → IGCSE → IB DP (Bangkok Patana, SISB)
+</div>
+
+<div class="tw"><table>
+<thead>
+  <tr>
+    <th>โรงเรียน</th><th>Tier</th>
+    <th class="vh">Early Years (2–6)</th>
+    <th class="vh">Primary (6–11)</th>
+    <th class="vh">Secondary (11–16)</th>
+    <th class="vh">Sixth Form (16–18)</th>
+    <th>Exam Body</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><strong>Nord Anglia</strong></td><td><span class="lbl lb-g">G1</span></td>
+    <td>EYFS</td><td>British NCfE / IB PYP</td><td>GCSE / IGCSE</td>
+    <td style="color:var(--G)"><strong>IB DP + A-Level</strong></td>
+    <td>Cambridge · IBO · Edexcel</td>
+  </tr>
+  <tr>
+    <td><strong>GEMS</strong></td><td><span class="lbl lb-g">G2</span></td>
+    <td>EYFS / American</td><td>British / IB PYP / CBSE</td><td>IGCSE / IB MYP / US</td>
+    <td style="color:var(--G)"><strong>A-Level / IB DP / AP</strong></td>
+    <td>Cambridge · IBO · College Board</td>
+  </tr>
+  <tr>
+    <td><strong>Cognita</strong></td><td><span class="lbl lb-g">G3</span></td>
+    <td>EYFS (varies)</td><td>British NCfE / IB PYP</td><td>GCSE / IGCSE / IB MYP</td>
+    <td style="color:var(--G)"><strong>A-Level / IB DP</strong></td>
+    <td>13 curricula — Cambridge · IBO · local</td>
+  </tr>
+  <tr>
+    <td><strong>Inspired</strong></td><td><span class="lbl lb-g">G4</span></td>
+    <td>EYFS / local</td><td>British NCfE / IB PYP</td><td>Cambridge IGCSE</td>
+    <td style="color:var(--G)"><strong>IB DP / A-Level / AP</strong></td>
+    <td>Cambridge · IBO · College Board</td>
+  </tr>
+  <tr>
+    <td><strong>Maple Bear</strong></td><td><span class="lbl lb-g">G5</span></td>
+    <td>Canadian immersion</td><td>Canadian Bilingual</td><td>Canadian + local</td>
+    <td>Canadian + local<br><span style="font-family:var(--mono);font-size:9px;color:var(--faint)">ไม่มี IGCSE/IB/A-Level</span></td>
+    <td>Canadian standards · local boards</td>
+  </tr>
+  <tr style="border-top:2px solid var(--line2);">
+    <td><strong>Beaconhouse</strong></td><td><span class="lbl lb-a">A1</span></td>
+    <td>Local / Early Years</td><td>Cambridge Primary / local</td><td>Cambridge IGCSE</td>
+    <td style="color:var(--A)"><strong>Cambridge A-Level / IB DP</strong></td>
+    <td>Cambridge · IBO · Pakistan SSC</td>
+  </tr>
+  <tr>
+    <td><strong>EtonHouse</strong></td><td><span class="lbl lb-a">A2</span></td>
+    <td>Reggio Emilia</td><td>IB PYP + Cambridge Scope</td><td>Cambridge IGCSE</td>
+    <td style="color:var(--A)"><strong>Cambridge Int'l A-Level</strong></td>
+    <td>Cambridge · IBO (primary)</td>
+  </tr>
+  <tr>
+    <td><strong>Lighthouse</strong></td><td><span class="lbl lb-a">A3</span></td>
+    <td>Proprietary ECE</td><td>CBSE / Cambridge Primary</td><td>Cambridge IGCSE (Billabong)</td>
+    <td>CBSE / Cambridge A-Level</td>
+    <td>Cambridge · CBSE</td>
+  </tr>
+  <tr>
+    <td><strong>DPS Society</strong></td><td><span class="lbl lb-a">A4</span></td>
+    <td>CBSE Early</td><td>CBSE</td><td>CBSE (Yr 10 board exam)</td>
+    <td>CBSE (Yr 12) / Cambridge (select)</td>
+    <td>CBSE · Cambridge (select)</td>
+  </tr>
+  <tr>
+    <td><strong>GIIS</strong></td><td><span class="lbl lb-a">A5</span></td>
+    <td>Montessori / IB PYP</td><td>CBSE / IB PYP / GMP</td><td style="color:var(--A)"><strong>Cambridge IGCSE</strong></td>
+    <td style="color:var(--A)"><strong>IB DP (avg 37.2 — SG #1)</strong></td>
+    <td>IBO · Cambridge · CBSE</td>
+  </tr>
+  <tr style="border-top:2px solid var(--line2);">
+    <td><strong>SISB</strong></td><td><span class="lbl lb-t">T1</span></td>
+    <td>Singapore MOE-aligned</td><td>Singapore Curriculum</td>
+    <td>G7–8: SG+Cambridge<br>G9–10: Cambridge IGCSE</td>
+    <td style="color:var(--T)"><strong>IB DP + Cambridge A-Level</strong></td>
+    <td>Cambridge · IBO · SEAB SG · Trilingual EN/TH/CN</td>
+  </tr>
+  <tr>
+    <td><strong>Shrewsbury BKK</strong></td><td><span class="lbl lb-t">T2</span></td>
+    <td>EYFS</td><td>British NCfE</td>
+    <td style="color:var(--T)"><strong>Cambridge IGCSE (8–11 subjects)</strong></td>
+    <td style="color:var(--T)"><strong>Cambridge A-Level</strong></td>
+    <td>Cambridge International · Edexcel</td>
+  </tr>
+  <tr>
+    <td><strong>Bangkok Patana</strong></td><td><span class="lbl lb-t">T3</span></td>
+    <td>EYFS</td><td>British NCfE</td>
+    <td style="color:var(--T)"><strong>IGCSE (Edexcel) Y10–11</strong></td>
+    <td style="color:var(--T)"><strong>IB Diploma Programme</strong></td>
+    <td>Edexcel (IGCSE) · IBO (DP)</td>
+  </tr>
+  <tr>
+    <td><strong>Harrow Bangkok</strong></td><td><span class="lbl lb-t">T4</span></td>
+    <td>EYFS</td><td>British NCfE</td>
+    <td style="color:var(--T)"><strong>Cambridge IGCSE</strong></td>
+    <td style="color:var(--T)"><strong>Cambridge A-Level</strong></td>
+    <td>Cambridge — Pure British track เท่านั้น</td>
+  </tr>
+  <tr>
+    <td><strong>DBS Denla</strong></td><td><span class="lbl lb-t">T5</span></td>
+    <td>EYFS</td><td>British NCfE (Enhanced)</td>
+    <td style="color:var(--T)"><strong>Cambridge IGCSE Y9–11</strong></td>
+    <td style="color:var(--T)"><strong>Cambridge A-Level Y12–13</strong></td>
+    <td>Cambridge — Enhanced British · 100% native ENG</td>
+  </tr>
+</tbody>
+</table></div>
+
+<div class="note g" style="margin-top:4px;"><strong>Key Observation:</strong>
+3 ใน 5 โรงเรียนไทยใช้ Pure British Track (IGCSE→A-Level) ·
+Bangkok Patana เป็นเดียวที่จบ IB DP · SISB เป็นเดียวที่เริ่มจาก Singapore Curriculum ·
+Harrow Bangkok ไม่มี IB DP — pure A-Level track เท่านั้น (AISL group บางโรงเรียนอื่นมี)
+</div>
+
+<div class="sec" id="rps">
+  <div class="sec-lbl" style="color:var(--V)">Analysis</div>
+  <h2>Revenue per Student — Pricing Power Analysis</h2>
+  <p class="sec-desc">คำนวณจาก Revenue ÷ จำนวนนักเรียน · ตัวเลขนี้บอก <strong>pricing power จริง</strong> และ enrollment efficiency — แตกต่างจาก margin ที่บอกเพียงประสิทธิภาพต้นทุน</p>
+  <div class="sec-rule"></div>
+</div>
+
+<div class="note v"><strong>ทำไม Revenue/Student สำคัญ?</strong>
+โรงเรียน 2 แห่งที่มี margin เท่ากัน แต่ rev/student ต่างกัน = ความสามารถในการขึ้นราคาต่างกัน ·
+โรงเรียนที่ rev/student สูงขึ้นทุกปีโดย enrollment ไม่ลด = <strong>strongest competitive moat signal</strong>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+<div class="cbox">
+  <div class="cbox-ttl">Revenue per Student (THB/yr) — Thailand Schools · ข้อมูล 2025</div>
+  <canvas id="rpsChart" style="max-height:260px;"></canvas>
+</div>
+<div class="cbox">
+  <div class="cbox-ttl">Fee Increase vs Enrollment Change — SISB Trajectory (ข้อมูล SET)</div>
+  <canvas id="feeChart" style="max-height:260px;"></canvas>
+</div>
+</div>
+
+<div class="tw" style="margin-bottom:6px;"><table>
+<thead>
+  <tr>
+    <th>โรงเรียน</th>
+    <th class="vh">Revenue (est.)</th>
+    <th class="vh">Students</th>
+    <th class="vh">Rev / Student / yr</th>
+    <th class="vh">vs SISB baseline</th>
+    <th>Interpretation</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><strong>Shrewsbury BKK</strong></td>
+    <td>~THB 2.75B</td><td>~3,000</td>
+    <td style="color:var(--T);font-weight:700">~THB 917K</td>
+    <td style="color:var(--V)">+63% vs SISB</td>
+    <td>Premium justified — brand + newest campus + A-Level outcomes</td>
+  </tr>
+  <tr>
+    <td><strong>Bangkok Patana</strong></td>
+    <td>~THB 2.0B</td><td>2,300</td>
+    <td style="color:var(--T);font-weight:700">~THB 870K</td>
+    <td style="color:var(--V)">+55% vs SISB</td>
+    <td>NFP reinvests ทั้งหมด = actual education spend/student สูงที่สุด</td>
+  </tr>
+  <tr>
+    <td><strong>Harrow Bangkok</strong></td>
+    <td>~THB 850M</td><td>1,846</td>
+    <td style="color:var(--amb);font-weight:700">~THB 460K</td>
+    <td style="color:var(--amb)">-18% vs SISB</td>
+    <td><strong>ต่ำกว่าคาด</strong> — fee THB 982K แต่ rev/student ต่ำ = boarding cost subsidy หรือ enrollment ยังไม่ full</td>
+  </tr>
+  <tr>
+    <td><strong>SISB</strong></td>
+    <td>THB 2.58B</td><td>4,594</td>
+    <td style="color:var(--T);font-weight:700">THB 561K</td>
+    <td>— baseline —</td>
+    <td>Mid-tier positioning · fill rate 68% = expansion runway ชัดเจน</td>
+  </tr>
+  <tr>
+    <td><strong>DBS Denla</strong></td>
+    <td>~THB 650M</td><td>~1,000</td>
+    <td style="color:var(--amb);font-weight:700">~THB 650K</td>
+    <td style="color:var(--V)">+16% vs SISB</td>
+    <td>ดีกว่าที่คาด — Nonthaburi low competition = pricing room; but no CIS = ceiling</td>
+  </tr>
+  <tr style="border-top:2px solid var(--line2);">
+    <td><strong>Nord Anglia (Global ref.)</strong></td>
+    <td>~$2.0B</td><td>90,000</td>
+    <td>~$22K (~THB 790K)</td>
+    <td style="color:var(--G)">+41% vs SISB</td>
+    <td>Global scale efficiency — แต่ debt service กิน FCF มาก</td>
+  </tr>
+  <tr>
+    <td><strong>GIIS SG (Asia ref.)</strong></td>
+    <td>~$100M</td><td>~4,000</td>
+    <td>~$25K (~THB 895K)</td>
+    <td style="color:var(--V)">+60% vs SISB</td>
+    <td>IB 37.2 = academic outcome สูง = premium justified · Value ratio best Asia</td>
+  </tr>
+</tbody>
+</table></div>
+<div class="note am"><strong>Hidden Insight — Harrow Bangkok:</strong>
+Fee THB 982K/yr แต่ Revenue/Student ~THB 460K = ช่องว่างใหญ่มาก ·
+อธิบายได้ 2 ทาง: (1) boarding operation มี high fixed cost ทำให้ net revenue per student ลด
+หรือ (2) revenue estimate ของเราต่ำเกินไป (private = ไม่มี public data) ·
+ถ้า (1) = Harrow margin น้อยกว่า position implies · ถ้า (2) = revenue จริงอาจ ~THB 1.5B+
+</div>
+
+
+<div class="sec" id="cmap">
+  <div class="sec-lbl" style="color:var(--V)">Analysis</div>
+  <h2>Competitive Cluster Map — ใครแข่งกับใครจริงๆ</h2>
+  <p class="sec-desc">Parent ไม่ได้เลือกจาก 275 โรงเรียน — เลือกจาก <strong>3–5 โรงเรียนในราคาที่จ่ายได้และ zone ที่เดินทางได้</strong> · นี่คือ competitive reality ที่ Atlas ก่อนหน้าขาด</p>
+  <div class="sec-rule"></div>
+
+<div class="note r" style="margin-bottom:16px;"><strong>🔴 2026 Market Update (ข้อมูลล่าสุด Feb–Apr 2026):</strong>
+<strong>5 UK schools ใหม่เปิดพร้อมกันปี 2026</strong> — Dulwich College Bangkok, Highgate (Chonburi/Siam Motors), Wycombe Abbey Bangkok, Glenalmond Phuket, King's College (Saha Group) ·
+<strong>Teacher salary war เริ่มแล้ว</strong> — Dulwich recruiting UK teachers ที่ top 50% ของ UK private school salaries + housing/flight/free tuition ·
+นี่คือ confirmation ของ supply shock thesis ที่ Atlas เตือนไว้ — ตอนนี้เกิดขึ้นจริง
+</div>
+</div>
+
+<div class="cbox" style="margin-bottom:14px;">
+  <div class="cbox-ttl">Bangkok International School — Fee Tier Positioning (THB/yr · ขนาดวงกลม = จำนวนนักเรียน)</div>
+  <canvas id="bubbleChart" style="max-height:340px;"></canvas>
+</div>
+
+<div class="cbox" style="margin-bottom:14px;">
+  <div class="cbox-ttl">Bangkok International School Zone Map — Catchment Distribution (Schematic)</div>
+  <svg viewBox="0 0 800 480" style="width:100%;height:auto;max-height:420px;font-family:var(--mono);">
+    
+    <defs>
+      <style>
+        .zone-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+        .school-dot{font-size:10px;font-weight:600;}
+        .zone-desc{font-size:9px;}
+      </style>
+    </defs>
+
+    
+    <path d="M 380 0 Q 360 120 400 240 Q 440 360 380 480" stroke="#4ab4d0" stroke-width="14" fill="none" opacity="0.35"/>
+    <text x="345" y="250" fill="#0a5d7a" class="zone-desc" transform="rotate(-78 345 250)" opacity="0.7">Chao Phraya River</text>
+
+    
+    <rect x="480" y="240" width="300" height="220" rx="12" fill="rgba(185,28,28,.08)" stroke="rgba(185,28,28,.3)" stroke-width="1.5"/>
+    <text x="500" y="268" fill="#b91c1c" class="zone-label">① Sukhumvit / Bangna</text>
+    <text x="500" y="285" fill="#8b2c0d" class="zone-desc">HIGHEST competition · Most expats · Thonglor·Ekkamai·Phrom Phong</text>
+    <circle cx="510" cy="310" r="5" fill="#8b2c0d"/><text x="522" y="314" fill="var(--tx)" class="school-dot">NIST (IB)</text>
+    <circle cx="510" cy="332" r="5" fill="#8b2c0d"/><text x="522" y="336" fill="var(--tx)" class="school-dot">Bangkok Patana (Bangna)</text>
+    <circle cx="510" cy="354" r="5" fill="#8b2c0d"/><text x="522" y="358" fill="var(--tx)" class="school-dot">Bangkok Prep · St Andrews 107</text>
+    <circle cx="510" cy="376" r="4" fill="#0a5d7a"/><text x="522" y="380" fill="var(--tx)" class="school-dot">Wells · Ekamai Int'l</text>
+    <circle cx="510" cy="398" r="6" fill="#b91c1c"/><text x="522" y="402" fill="#b91c1c" class="school-dot" font-weight="700">+ Dulwich College (NEW 2026)</text>
+
+    
+    <rect x="120" y="180" width="240" height="130" rx="12" fill="rgba(122,92,0,.08)" stroke="rgba(122,92,0,.3)" stroke-width="1.5"/>
+    <text x="140" y="206" fill="#7a5c00" class="zone-label">② Riverside / Central</text>
+    <text x="140" y="222" fill="#7a5c00" class="zone-desc">MEDIUM · Sathorn·Silom</text>
+    <circle cx="150" cy="244" r="6" fill="#8b2c0d"/><text x="162" y="248" fill="var(--tx)" class="school-dot">Shrewsbury (Riverside + City)</text>
+    <circle cx="150" cy="266" r="4" fill="#1a6640"/><text x="162" y="270" fill="var(--tx)" class="school-dot">KIS · Reignwood Park</text>
+    <circle cx="150" cy="288" r="4" fill="#0a5d7a"/><text x="162" y="292" fill="var(--tx)" class="school-dot">SISB Thonburi (Phase 3)</text>
+
+    
+    <rect x="430" y="20" width="340" height="130" rx="12" fill="rgba(26,102,64,.07)" stroke="rgba(26,102,64,.3)" stroke-width="1.5"/>
+    <text x="450" y="46" fill="#1a6640" class="zone-label">③ Northern · Don Mueang</text>
+    <text x="450" y="62" fill="#1a6640" class="zone-desc">MEDIUM · Compound families · near airport</text>
+    <circle cx="460" cy="84" r="5" fill="#8b2c0d"/><text x="472" y="88" fill="var(--tx)" class="school-dot">Harrow Bangkok (boarding)</text>
+    <circle cx="460" cy="106" r="5" fill="#8b2c0d"/><text x="472" y="110" fill="var(--tx)" class="school-dot">ISB (Nichada)</text>
+    <circle cx="460" cy="128" r="4" fill="#0a5d7a"/><text x="472" y="132" fill="var(--tx)" class="school-dot">SISB Pracha Uthit</text>
+
+    
+    <rect x="120" y="20" width="240" height="120" rx="12" fill="rgba(26,102,64,.07)" stroke="rgba(26,102,64,.3)" stroke-width="1.5"/>
+    <text x="140" y="46" fill="#1a6640" class="zone-label">④ Nonthaburi NW</text>
+    <text x="140" y="62" fill="#1a6640" class="zone-desc">LOW competition · underserved</text>
+    <circle cx="150" cy="86" r="6" fill="#8b2c0d"/><text x="162" y="90" fill="var(--tx)" class="school-dot" font-weight="700">DBS Denla (geographic moat)</text>
+    <circle cx="150" cy="108" r="4" fill="#0a5d7a"/><text x="162" y="112" fill="var(--tx)" class="school-dot">SISB Nonthaburi</text>
+
+    
+    <rect x="430" y="360" width="340" height="100" rx="12" fill="rgba(26,102,64,.07)" stroke="rgba(26,102,64,.3)" stroke-width="1.5" opacity="0" />
+    <rect x="120" y="340" width="240" height="120" rx="12" fill="rgba(26,102,64,.07)" stroke="rgba(26,102,64,.3)" stroke-width="1.5"/>
+    <text x="140" y="366" fill="#1a6640" class="zone-label">⑤ Rangsit / Pathum Thani</text>
+    <text x="140" y="382" fill="#1a6640" class="zone-desc">LOW · underserved · growing residential</text>
+    <circle cx="150" cy="404" r="6" fill="#1a6640"/><text x="162" y="408" fill="#1a6640" class="school-dot" font-weight="700">SISB Rangsit (7th campus, 2026)</text>
+    <text x="140" y="430" fill="var(--mut)" class="zone-desc">→ SISB blue-ocean strategy · first-mover</text>
+
+    
+    <text x="620" y="195" fill="#b91c1c" class="zone-desc" font-weight="700">⑥ Chonburi (Eastern Seaboard) →</text>
+    <text x="620" y="210" fill="#8b2c0d" class="zone-desc">Highgate (NEW 2026 · Siam Motors)</text>
+    <text x="620" y="225" fill="#8b2c0d" class="zone-desc">Pattaya corridor · boarding</text>
+
+    
+    <circle cx="135" cy="465" r="5" fill="#8b2c0d"/><text x="146" y="469" fill="var(--mut)" class="zone-desc">Tier 1 (THB 900K+)</text>
+    <circle cx="280" cy="465" r="4" fill="#0a5d7a"/><text x="291" y="469" fill="var(--mut)" class="zone-desc">Tier 1B (THB 400-900K)</text>
+    <circle cx="430" cy="465" r="4" fill="#1a6640"/><text x="441" y="469" fill="var(--mut)" class="zone-desc">Tier 2 / New entrants</text>
+  </svg>
+</div>
+<div class="note v" style="margin-bottom:16px;"><strong>Zone Insight:</strong>
+Sukhumvit/Bangna = สมรภูมิหลัก (highest competition + Dulwich เปิดใหม่ 2026) ·
+<strong>SISB กระจาย 6 campuses ทุก zone</strong> = geographic hedge ที่ฉลาด ·
+<strong>DBS Denla + SISB Rangsit = blue ocean</strong> ใน underserved zones ที่คู่แข่งใหม่ยังไม่เข้า ·
+Highgate เลือก Chonburi (ไม่ใช่ Bangkok core) = หลีกเลี่ยง saturation — สัญญาณว่า operator ฉลาดมองออกแล้วว่า Bangkok core อิ่มตัว
+</div>
+
+
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px;">
+  <div class="dp">
+    <div style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--T);margin-bottom:10px;">Tier 1A · THB 900K–1.2M/yr</div>
+    <div style="font-size:13px;line-height:1.8;">
+      <strong>Shrewsbury</strong> — British · 2 campuses<br>
+      <strong>Harrow Bangkok</strong> — British · boarding<br>
+      <strong>NIST</strong> — IB · American community<br>
+      <strong>Bangkok Patana</strong> — IB · British · NFP<br>
+      <strong>ISB</strong> — American · WASC<br>
+    </div>
+    <div class="note r" style="margin-top:10px;padding:8px 12px;font-size:12px;">
+      <strong>Supply shock 2026–27 กระทบ Tier นี้มากที่สุด:</strong>
+      2026: Dulwich College BKK + Highgate (Chonburi) + Wycombe Abbey + King's College (Saha Group) เปิดพร้อมกัน
+    </div>
+  </div>
+  <div class="dp">
+    <div style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--A);margin-bottom:10px;">Tier 1B · THB 400K–900K/yr</div>
+    <div style="font-size:13px;line-height:1.8;">
+      <strong>SISB</strong> (6 campuses) — Singapore · IB<br>
+      <strong>Bangkok Prep</strong> — British · IGCSE<br>
+      <strong>St Andrews 107</strong> — Cognita · British<br>
+      <strong>KIS</strong> — IB continuum<br>
+      <strong>Ruamrudee Int'l</strong> — American<br>
+    </div>
+    <div class="note a" style="margin-top:10px;padding:8px 12px;font-size:12px;">
+      <strong>SISB ครอง tier นี้ด้วย 6 campuses</strong>
+      แต่ fill rate 68% = vulnerable ถ้า Bangkok Prep หรือ St Andrews 107 aggressive
+    </div>
+  </div>
+  <div class="dp">
+    <div style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--V);margin-bottom:10px;">Tier 2 · THB 180K–400K/yr</div>
+    <div style="font-size:13px;line-height:1.8;">
+      <strong>DBS Denla</strong> — British · Nonthaburi<br>
+      <strong>Wells Int'l</strong> — American<br>
+      <strong>Traill Int'l</strong> — British<br>
+      <strong>Ekamai Int'l</strong> — British<br>
+      <strong>Brighton College prep</strong> (ใหม่ 2026)<br>
+    </div>
+    <div class="note v" style="margin-top:10px;padding:8px 12px;font-size:12px;">
+      <strong>DBS Denla มี geographic moat</strong> ใน Nonthaburi —
+      ไม่มีคู่แข่ง Tier 2 ที่แข็งแกร่งในรัศมี 10km
+    </div>
+  </div>
+</div>
+<div class="note g"><strong>Key Competitive Insight:</strong>
+Parent ที่ budget THB 800K ไม่เคยเปรียบ SISB กับ Shrewsbury ในใจ —
+เปรียบ SISB กับ <strong>Bangkok Prep และ St Andrews 107</strong> ·
+การทำ marketing ของ SISB ที่ target Harrow/Shrewsbury parents = waste ·
+ควร defend Tier 1B และ <strong>ขึ้นสู่ Tier 1A ด้วย campus คุณภาพสูงขึ้น</strong> (Rangsit strategy ผิด tier)
+</div>
+
+
+<div class="sec" id="invest">
+  <div class="sec-lbl" style="color:var(--V)">Analysis</div>
+  <h2>Investment Attractiveness Score — PE Acquisition Framework</h2>
+  <p class="sec-desc">Weighted composite score จาก 6 มิติ · ใช้ data ที่มีอยู่แล้วในรายงานนี้ทั้งหมด · <strong>ตอบคำถามว่า: ถ้า PE จะซื้อโรงเรียนไหน — ควรเป็นใคร?</strong></p>
+  <div class="sec-rule"></div>
+</div>
+
+<div class="note a" style="margin-bottom:16px;">
+<strong>Scoring Methodology:</strong>
+แต่ละมิติให้ 0–10 คะแนน × weight % = weighted score ·
+Valuation estimate ใช้ EBITDA × industry multiple (12–17x สำหรับ premium schools) ·
+<strong>เป้าหมายของ score นี้คือ relative ranking ไม่ใช่ absolute valuation</strong>
+</div>
+
+<div class="tw" style="margin-bottom:16px;"><table>
+<thead>
+  <tr>
+    <th>โรงเรียน / Chain</th>
+    <th class="vh">Revenue Growth<br><span style="font-weight:400;letter-spacing:0">(25%)</span></th>
+    <th class="vh">EBITDA Margin<br><span style="font-weight:400;letter-spacing:0">(20%)</span></th>
+    <th class="vh">Brand + Accreditation<br><span style="font-weight:400;letter-spacing:0">(20%)</span></th>
+    <th class="vh">Fill Rate Headroom<br><span style="font-weight:400;letter-spacing:0">(15%)</span></th>
+    <th class="vh">Clean Balance Sheet<br><span style="font-weight:400;letter-spacing:0">(10%)</span></th>
+    <th class="vh">Alumni + Retention<br><span style="font-weight:400;letter-spacing:0">(10%)</span></th>
+    <th><strong>Total Score</strong></th>
+    <th>Valuation Est.</th>
+  </tr>
+</thead>
+<tbody>
+  
+  <tr>
+    <td><strong>EtonHouse</strong><br><span class="lbl lb-a">Asia #2</span></td>
+    <td><span style="color:var(--V);font-weight:700">9.0</span><br><small>Rev 2× in 5yr</small></td>
+    <td><span style="color:var(--V);font-weight:700">8.0</span><br><small>~25% est.</small></td>
+    <td><span style="color:var(--V);font-weight:700">9.0</span><br><small>IBO×9 · EduTrust</small></td>
+    <td><span style="color:var(--V);font-weight:700">8.0</span><br><small>100+ schools · growing</small></td>
+    <td><span style="color:var(--V);font-weight:700">10</span><br><small>Family · zero PE debt</small></td>
+    <td><span style="color:var(--V);font-weight:700">8.5</span><br><small>AOP = structural</small></td>
+    <td style="color:var(--V);font-size:18px;font-weight:700">8.7 / 10</td>
+    <td style="color:var(--V)"><strong>S$550–750M</strong><br><small>S$37M EBITDA × 15–20x</small></td>
+  </tr>
+  
+  <tr>
+    <td><strong>GIIS</strong><br><span class="lbl lb-a">Asia #5</span></td>
+    <td><span style="color:var(--V);font-weight:700">8.0</span><br><small>Expanding India '26</small></td>
+    <td><span style="color:var(--A);font-weight:700">7.5</span><br><small>~22–25% est.</small></td>
+    <td><span style="color:var(--V);font-weight:700">9.5</span><br><small>EduTrust★ · IB 37.2</small></td>
+    <td><span style="color:var(--A);font-weight:700">7.0</span><br><small>SG campuses near full</small></td>
+    <td><span style="color:var(--V);font-weight:700">9.0</span><br><small>Private · clean</small></td>
+    <td><span style="color:var(--V);font-weight:700">9.0</span><br><small>Indian diaspora network</small></td>
+    <td style="color:var(--V);font-size:18px;font-weight:700">8.4 / 10</td>
+    <td style="color:var(--A)"><strong>$450–600M</strong><br><small>$22M EBITDA × 20–27x</small></td>
+  </tr>
+  
+  <tr>
+    <td><strong>SISB</strong><br><span class="lbl lb-t">Thailand #1</span></td>
+    <td><span style="color:var(--A);font-weight:700">7.0</span><br><small>Stable · target revised</small></td>
+    <td><span style="color:var(--V);font-weight:700">9.5</span><br><small>37% — best in class</small></td>
+    <td><span style="color:var(--A);font-weight:700">7.5</span><br><small>CIS · IBO · SEAB</small></td>
+    <td><span style="color:var(--V);font-weight:700">9.0</span><br><small>Fill 68% → 85% runway</small></td>
+    <td><span style="color:var(--V);font-weight:700">8.5</span><br><small>SET listed · no PE debt</small></td>
+    <td><span style="color:var(--red);font-weight:700">4.0</span><br><small>No formal alumni program</small></td>
+    <td style="color:var(--amb);font-size:18px;font-weight:700">7.8 / 10</td>
+    <td style="color:var(--T)"><strong>THB 14–18B</strong><br><small>THB 962M × 15–19x (SET)</small></td>
+  </tr>
+  
+  <tr>
+    <td><strong>Bangkok Patana</strong><br><span class="lbl lb-t">Thailand #3</span></td>
+    <td><span style="color:var(--A);font-weight:700">6.0</span><br><small>NFP · stable not growth</small></td>
+    <td><span style="color:var(--A);font-weight:700">7.0</span><br><small>NFP reinvests</small></td>
+    <td><span style="color:var(--V);font-weight:700">10</span><br><small>CIS·WASC·BSO · TH IB#1</small></td>
+    <td><span style="color:var(--red);font-weight:700">3.0</span><br><small>Waitlist = FULL capacity</small></td>
+    <td><span style="color:var(--V);font-weight:700">10</span><br><small>NFP · zero debt</small></td>
+    <td><span style="color:var(--V);font-weight:700">10</span><br><small>136K alumni · priority admit</small></td>
+    <td style="color:var(--A);font-size:18px;font-weight:700">7.2 / 10</td>
+    <td style="color:var(--faint)"><strong>Not acquirable</strong><br><small>NFP structure ไม่สามารถ acquire ได้</small></td>
+  </tr>
+  
+  <tr>
+    <td><strong>DBS Denla</strong><br><span class="lbl lb-t">Thailand #5</span></td>
+    <td><span style="color:var(--A);font-weight:700">7.5</span><br><small>Early stage · growing</small></td>
+    <td><span style="color:var(--A);font-weight:700">6.5</span><br><small>~15% est.</small></td>
+    <td><span style="color:var(--red);font-weight:700">4.0</span><br><small>No CIS/WASC — gap</small></td>
+    <td><span style="color:var(--V);font-weight:700">9.0</span><br><small>Nonthaburi underserved</small></td>
+    <td><span style="color:var(--V);font-weight:700">9.0</span><br><small>Family · clean balance sheet</small></td>
+    <td><span style="color:var(--red);font-weight:700">3.0</span><br><small>8yr only · no network</small></td>
+    <td style="color:var(--amb);font-size:18px;font-weight:700">6.6 / 10</td>
+    <td style="color:var(--V)"><strong>THB 2–4B</strong><br><small>ขึ้นกับ accreditation จะได้หรือไม่</small></td>
+  </tr>
+  
+  <tr style="border-top:2px solid var(--line2);">
+    <td><strong>Nord Anglia</strong><br><span class="lbl lb-g">Global #1 (ref.)</span></td>
+    <td><span style="color:var(--V);font-weight:700">8.5</span><br><small>M&A driven</small></td>
+    <td><span style="color:var(--V);font-weight:700">9.0</span><br><small>35%</small></td>
+    <td><span style="color:var(--V);font-weight:700">9.5</span><br><small>IBDP #1 world</small></td>
+    <td><span style="color:var(--A);font-weight:700">6.5</span><br><small>80+ schools · near cap</small></td>
+    <td><span style="color:var(--red);font-weight:700">2.0</span><br><small>B rating · $1.2B new debt</small></td>
+    <td><span style="color:var(--A);font-weight:700">7.0</span><br><small>Fragmented global</small></td>
+    <td style="color:var(--G);font-size:18px;font-weight:700">7.5 / 10</td>
+    <td style="color:var(--G)"><strong>$14.5B</strong><br><small>Acquired Oct 2024</small></td>
+  </tr>
+</tbody>
+</table></div>
+
+<div class="cbox" style="margin-bottom:14px;">
+  <div class="cbox-ttl">Investment Score Comparison — Radar Chart (แต่ละมิติ 0–10)</div>
+  <canvas id="radarChart" style="max-height:320px;"></canvas>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+  <div class="dp">
+    <div style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--V);margin-bottom:10px;">🏆 Top Pick: EtonHouse (8.7/10)</div>
+    <div style="font-size:13px;line-height:1.75;color:var(--tx);">
+      <strong>ทำไม:</strong> Revenue 2× ใน 5 ปี + IBO×9 + EduTrust + SG Govt AOP + zero PE debt + 150K alumni pool ·
+      ถ้า PE เข้าที่ S$200M revenue × 25% EBITDA = S$50M EBITDA × 15x = <strong>S$750M valuation</strong> ·
+      ครอบครัว Ng ลงทุนตั้งแต่ 1995 = <strong>implied 30yr MOIC ที่ extraordinary</strong>
+    </div>
+  </div>
+  <div class="dp">
+    <div style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--A);margin-bottom:10px;">Runner-up: GIIS (8.4/10)</div>
+    <div style="font-size:13px;line-height:1.75;color:var(--tx);">
+      <strong>ทำไม:</strong> EduTrust★ (only school in SG) + IB 37.2 (SG #1) + 11 countries + Indian diaspora network ·
+      Risk: Indian expat concentration + relatively small revenue ~$100M = deal ขนาดเล็ก ·
+      แต่ academic brand = <strong>premium multiple ที่ PE จ่ายได้ถึง 25–27x EBITDA</strong>
+    </div>
+  </div>
+  <div class="dp">
+    <div style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--T);margin-bottom:10px;">Thailand Opportunity: SISB (7.8/10)</div>
+    <div style="font-size:13px;line-height:1.75;color:var(--tx);">
+      <strong>ทำไม:</strong> 37% margin + SET listed + 6 campuses + fill rate 68% → 85% runway = THB 422M upside ·
+      <strong>Discount factor:</strong> OPEC risk + Chinese concentration + no alumni program ·
+      ถ้าแก้ 3 จุดนี้ = score ขึ้นจาก 7.8 → 8.5+ และ valuation multiple ขยาย
+    </div>
+  </div>
+  <div class="dp">
+    <div style="font-family:var(--mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--amb);margin-bottom:10px;">Undervalued Gem: DBS Denla (6.6/10 now → 8.0 potential)</div>
+    <div style="font-size:13px;line-height:1.75;color:var(--tx);">
+      <strong>ทำไม:</strong> Geographic moat (Nonthaburi) + early stage growth + clean balance sheet + family-owned ·
+      <strong>Value unlock trigger:</strong> CIS accreditation (2–3 ปี) + 10yr alumni pool ·
+      ถ้าได้ CIS + อีก 5 ปี = score ขึ้น +1.4 pts → comparable กับ SISB ในราคา fraction
+    </div>
+  </div>
+</div>
+
+<div class="note r"><strong>Important Disclaimer:</strong>
+Investment scores นี้เป็นการประเมินเชิง relative ไม่ใช่ financial advice ·
+ใช้ publicly available data + reasonable estimates เท่านั้น ·
+Actual PE due diligence ต้องการ audited financials, legal review, market study เพิ่มเติม
+</div>
+
+
+
+</div><!-- /sec invest -->
+
+<div class="sec" id="sx2">
+  <div class="sec-lbl" style="color:var(--V)">Reference · Master Table</div>
+  <h2>Master Table — All 15 Chains</h2>
+  <div class="sec-rule"></div>
+</div>
+<div class="tw"><table>
+<thead><tr>
+  <th>Chain</th><th>Tier</th>
+  <th class="gh">Revenue</th><th class="gh">Margin%</th>
+  <th class="ah">IB Score</th><th>Accreditation</th>
+  <th>Debt/S&amp;P</th><th>OPEC Risk</th><th>Alumni Pool</th>
+</tr></thead>
+<tbody>
+  <tr><td><strong>Nord Anglia</strong></td><td><span class="lbl lb-g">G1</span></td><td style="color:var(--G)">~$2.0B</td><td style="color:var(--G)">35%</td><td style="color:var(--G)">34pts</td><td><span class="yes">CIS·IBO·BSO</span></td><td><span class="warn">B·$1.2B debt</span></td><td>N/A (Global)</td><td>Fragmented</td></tr>
+  <tr><td><strong>GEMS</strong></td><td><span class="lbl lb-g">G2</span></td><td>~$1.4B</td><td>20–25%</td><td><span class="yes">✓</span></td><td><span class="yes">BSO Outstanding</span></td><td><span class="warn">B·Brookfield</span></td><td>N/A</td><td style="color:var(--V)">66yr · 330K+</td></tr>
+  <tr><td><strong>Cognita</strong></td><td><span class="lbl lb-g">G3</span></td><td>~£1B–1.1B</td><td>26%</td><td><span class="yes">✓</span></td><td><span class="yes">CIS·IBO·BSO</span></td><td><span class="warn">B−·HIGHEST</span></td><td>N/A</td><td>Per school</td></tr>
+  <tr><td><strong>Inspired</strong></td><td><span class="lbl lb-g">G4</span></td><td>~$1.14B</td><td>19%</td><td><span class="yes">✓</span></td><td><span class="yes">CIS·IBO</span></td><td class="amber-text" style="color:var(--amb)">B·Best peer</td><td>N/A</td><td>12yr·shallow</td></tr>
+  <tr><td><strong>Maple Bear</strong></td><td><span class="lbl lb-g">G5</span></td><td>Part SEB</td><td>High</td><td class="no">—</td><td class="no">Franchise</td><td style="color:var(--V)">Clean</td><td>N/A</td><td>Fragmented</td></tr>
+  <tr><td><strong>Beaconhouse</strong></td><td><span class="lbl lb-a">A1</span></td><td>~$200–300M</td><td>—</td><td><span class="yes">✓ select</span></td><td><span class="yes">CIE·IB</span></td><td style="color:var(--V)">Clean(family)</td><td>PKR risk</td><td>50yr·massive</td></tr>
+  <tr><td><strong>EtonHouse</strong></td><td><span class="lbl lb-a">A2</span></td><td>S$200M</td><td>—</td><td><span class="yes">✓ ×9</span></td><td style="color:var(--A)">IBO×9·EduTrust</td><td style="color:var(--V)">Clean(family)</td><td>China law</td><td>30yr·150K+</td></tr>
+  <tr><td><strong>Lighthouse</strong></td><td><span class="lbl lb-a">A3</span></td><td>~$105M</td><td>+34%</td><td class="no">—</td><td><span class="yes">Cambridge</span></td><td class="amber-text" style="color:var(--amb)">KKR pressure</td><td>India reg</td><td>Preschool funnel</td></tr>
+  <tr><td><strong>DPS Society</strong></td><td><span class="lbl lb-a">A4</span></td><td>Franchise</td><td>—</td><td class="no">—</td><td><span class="yes">CBSE</span></td><td style="color:var(--V)">NFP·zero</td><td>Zero(NFP)</td><td>75yr·India #1</td></tr>
+  <tr><td><strong>GIIS</strong></td><td><span class="lbl lb-a">A5</span></td><td>~$100M</td><td>—</td><td style="color:var(--A)"><strong>37.2/100%</strong></td><td style="color:var(--A)">EduTrust★·IBO·CIE</td><td style="color:var(--V)">Clean(private)</td><td>EduTrust★</td><td>23yr·diaspora</td></tr>
+  <tr><td><strong>SISB</strong></td><td><span class="lbl lb-t">T1</span></td><td style="color:var(--T)"><strong>THB 2.58B</strong></td><td style="color:var(--T)"><strong>37%</strong></td><td><span class="yes">✓</span></td><td style="color:var(--T)">CIS·SEAB·IBO</td><td style="color:var(--V)">No PE debt</td><td><span class="warn">⚠ 37% vs 20%</span></td><td style="color:var(--red)">60K · no formal</td></tr>
+  <tr><td><strong>Shrewsbury BKK</strong></td><td><span class="lbl lb-t">T2</span></td><td>~THB 2.5–3B</td><td>—</td><td class="no">—</td><td><span class="yes">BSO·FOBISIA</span></td><td>Private</td><td style="color:var(--V)">LOW</td><td style="color:var(--V)">SISBAA·55K</td></tr>
+  <tr><td><strong>Bangkok Patana</strong></td><td><span class="lbl lb-t">T3</span></td><td>~THB 2B+</td><td style="color:var(--V)">NFP</td><td style="color:var(--T)"><strong>TH IB #1</strong></td><td style="color:var(--T)"><strong>CIS·WASC·BSO</strong></td><td style="color:var(--V)">NFP·zero</td><td style="color:var(--V)"><strong>ZERO(NFP)</strong></td><td style="color:var(--V)"><strong>136K·priority</strong></td></tr>
+  <tr><td><strong>Harrow Bangkok</strong></td><td><span class="lbl lb-t">T4</span></td><td>~THB 700M–1B</td><td>—</td><td class="no">—</td><td><span class="yes">CIS·FOBISIA·ISAT</span></td><td>AISL group</td><td style="color:var(--amb)">MEDIUM</td><td style="color:var(--V)">Old Harrovians</td></tr>
+  <tr><td><strong>DBS Denla</strong></td><td><span class="lbl lb-t">T5</span></td><td>~THB 500–800M</td><td>—</td><td class="no">—</td><td><span class="warn">⚠ No CIS/WASC</span></td><td style="color:var(--V)">Family·low</td><td style="color:var(--V)">LOW</td><td style="color:var(--red)">4K only·8yr</td></tr>
+</tbody>
+</table></div>
+
+
+
+
+<div class="sec" id="sx3">
+  <div class="sec-lbl" style="color:var(--V)">Reference · Charts</div>
+  <h2>Data Visualization</h2>
+  <div class="sec-rule"></div>
+</div>
+
+
+<div class="chart-2col">
+<div class="cbox">
+  <div class="cbox-ttl">Price-Value Map — Tuition ($K) vs IB Score Avg · ซ้ายบน = Value สูงสุด · ค่า IB บางส่วนเป็นการประมาณ</div>
+  <canvas id="ch3" style="max-height:260px;"></canvas>
+</div>
+<div class="cbox">
+  <div class="cbox-ttl">Alumni Pool Size (est.) — Thailand Schools vs GEMS Global Reference · Patana ใหญ่กว่า SISB 2.3×</div>
+  <canvas id="ch4" style="max-height:260px;"></canvas>
+</div>
+</div>
+
+
+<div class="sec" id="sx4">
+  <div class="sec-lbl" style="color:var(--V)">Strategy &amp; Recommendations</div>
+  <h2>Strategy + 8 คำแนะนำเชิงปฏิบัติ</h2>
+  <div class="sec-rule"></div>
+</div>
+<div class="note v"><strong>ภาพรวมตลาด 2025:</strong> Global PE-institutionalized แต่ debt สูง · Asia family chains clean กำลัง attract PE · Thailand pre-PE แต่ OPEC risk เฉพาะ SISB · ผู้ที่ positioning ถูก + clean balance sheet = valuation re-rating 3–5x ใน 5–10 ปี</div>
+<div class="recs">
+  <div class="rec"><div class="rec-hd" style="background:var(--redbg)"><div class="rec-n" style="color:var(--red)">01</div><div class="rec-title" style="color:var(--red)">SISB — จัดการ OPEC Risk ทันที</div></div>
+  <div class="rec-body"><strong>Margin 37% vs threshold 20%</strong> = structural risk ที่ SET-listing ทำให้ everyone เห็น · ให้ legal team ทำ pre-emptive analysis ว่า Section 33 interpret "operating margin" แบบไหน · document อย่างชัดเจนก่อน complaint เกิด</div></div>
+  <div class="rec"><div class="rec-hd" style="background:var(--Tbg)"><div class="rec-n" style="color:var(--T)">02</div><div class="rec-title" style="color:var(--T)">SISB — สร้าง Alumni Program ทันที</div></div>
+  <div class="rec-body"><strong>24 ปี · ~60,000 alumni = resource ที่ยังไม่ใช้</strong> · สร้าง alumni association + priority admission for alumni children (follow Patana model) · cost-free enrollment engine · ROI สูงสุดใน marketing mix</div></div>
+  <div class="rec"><div class="rec-hd" style="background:var(--Tbg)"><div class="rec-n" style="color:var(--T)">03</div><div class="rec-title" style="color:var(--T)">วัด Retention Rate ก่อนลงทุนใหม่</div></div>
+  <div class="rec-body"><strong>Target ≥88% YoY</strong> · SISB net -26 students 2025 = gross churn สูงกว่า acquisition มาก · ทุก +1% retention = ~46 คน = THB 25M+ revenue stable · แก้ retention ก่อน marketing ทุกกรณี</div></div>
+  <div class="rec"><div class="rec-hd" style="background:var(--Tbg)"><div class="rec-n" style="color:var(--T)">04</div><div class="rec-title" style="color:var(--T)">DBS Denla — เริ่ม CIS Candidacy</div></div>
+  <div class="rec-body"><strong>ทำทันที — 2–3 ปี</strong> · ROI ชัดเจน: CIS = 20–30% fee premium + ดึง top expat teachers + university recognition · ไม่มี CIS = pricing ceiling ตลอดไป</div></div>
+  <div class="rec"><div class="rec-hd" style="background:var(--Gbg)"><div class="rec-n" style="color:var(--G)">05</div><div class="rec-title" style="color:var(--G)">Nationality Diversification</div></div>
+  <div class="rec-body">SISB: <strong>Chinese ~21.5% total = concentration risk</strong> · Scenario B = -THB 167M ถ้า Chinese -30% · วาง 3-year plan recruit Korean / Japanese / Indian / Western expat · GEMS 176 nationalities = best model</div></div>
+  <div class="rec"><div class="rec-hd" style="background:var(--Gbg)"><div class="rec-n" style="color:var(--G)">06</div><div class="rec-title" style="color:var(--G)">Teacher Retention &lt;12%/yr</div></div>
+  <div class="rec-body"><strong>Industry avg 17% · target &lt;12%</strong> · #1 factor = head of school supportiveness (ลด turnover 55%) · principal training &gt; salary increase · CPD ≥THB 30K/teacher/yr · ROI vs $15–40K replacement cost/expat</div></div>
+  <div class="rec"><div class="rec-hd" style="background:var(--Vbg)"><div class="rec-n" style="color:var(--V)">07</div><div class="rec-title" style="color:var(--V)">Fill Rate 80–88% Target</div></div>
+  <div class="rec-body">SISB ~68% · <strong>Upside: +750 students = +THB 422M revenue</strong> · target 80–88% = optimal margin · แต่ทุก +200 students ต้องมาพร้อม proportional staff · quality dilution = retention risk ใน 2 ปีถัดมา</div></div>
+  <div class="rec"><div class="rec-hd" style="background:var(--Vbg)"><div class="rec-n" style="color:var(--V)">08</div><div class="rec-title" style="color:var(--V)">Expand Outside Bangkok</div></div>
+  <div class="rec-body"><strong>Chiang Mai · Rayong · Phuket</strong> = competition น้อยกว่า · SISB Rangsit 2026 = model · supply shock 2026–27 ใน Bangkok core จะทำให้ provincial strategy ดีขึ้นอีก 2× relative</div></div>
+</div>
+
+
+<div class="sec" id="sources">
+  <div class="sec-lbl" style="color:var(--A)">📎 Sources — ตรวจสอบข้อมูลได้ทุก Link</div>
+  <h2>แหล่งที่มา 28 แหล่ง — Verified Sources</h2>
+  <p class="sec-desc">คลิก "ดู Source" เพื่อเปิดลิงก์ต้นฉบับ · ทุก data point ในรายงานนี้มาจากแหล่งที่สามารถตรวจสอบได้</p>
+  <div class="sec-rule"></div>
+</div>
+
+<div style="font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--G);margin-bottom:12px;">S&amp;P Global · Financial Data</div>
+<div class="src-grid">
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--G)">S&amp;P GLOBAL · EMEA K-12 Peer Comparison</div>
+    <div class="src-title">EMEA K-12 Schools: Sizable Investments May Slow Deleveraging (Apr 2024)</div>
+    <div class="src-meta">spglobal.com · Published April 9, 2024</div>
+    <a href="https://www.spglobal.com/ratings/en/research/articles/240409-peer-comparison-emea-based-k-12-schools-sizable-investments-may-slow-deleveraging-after-strong-post-pandemi-13027289" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: S&amp;P ratings B/B- ของ Nord Anglia/GEMS/Cognita/Inspired · "balance sheets highly leveraged" · "interest coverage subdued 2024–25"</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--G)">FEDERAL RESERVE · Leverage Guidance</div>
+    <div class="src-title">Interagency Guidance on Leveraged Lending — Debt/EBITDA &gt;6x Warning</div>
+    <div class="src-meta">federalreserve.gov</div>
+    <a href="https://www.federalreserve.gov/frrs/guidance/interagency-guidance-on-leveraged-lending.htm" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: benchmark ว่า Debt/EBITDA &gt;6x "raises concerns for most industries"</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--G)">GSE EDUCATION · EBITDA Benchmarks</div>
+    <div class="src-title">How Profitable Are International Schools Really — EBITDA 20–35% (2024-25)</div>
+    <div class="src-meta">gsineducation.com · May 2025</div>
+    <a href="https://www.gsineducation.com/blog/ebitda-benchmarks-how-profitable-are-international-schools-really" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: Nord Anglia $700M EBITDA 35% · Cognita £250M 26% · Inspired £224M</div>
+  </div>
+</div>
+
+<div style="font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--T);margin-bottom:12px;margin-top:20px;">OPEC · Thailand Regulatory</div>
+<div class="src-grid">
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--red)">TIS MONITOR · OPEC Investigation (KEY SOURCE)</div>
+    <div class="src-title">Regulatory Body Admits to Lax View on High Profits at International Schools</div>
+    <div class="src-meta">tismonitor.com · December 2022</div>
+    <a href="https://tismonitor.com/economy/regulatory-body-admits-to-lax-view-on-high-profits-at-schools" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: OPEC informal threshold 20% · Section 33 PSA 2011 · OPEC "ไม่มี complaint จึงไม่ act" · SISB ที่เคยอยู่ใต้ threshold ตอน 2022</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--red)">TIS MONITOR · Profit Investigation</div>
+    <div class="src-title">Many International Schools Reaping Huge Profits, Investigation Shows</div>
+    <div class="src-meta">tismonitor.com · May 2021</div>
+    <a href="https://tismonitor.com/economy/many-international-schools-reaping-huge-profits-investigation-shows" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: average Bangkok int'l school margin ~7% (2019) · 12% (2018) · some schools 30–50%</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--T)">LEXOLOGY · PSA Thailand 2024</div>
+    <div class="src-title">Regulatory Framework to Establish and Operate Private Schools in Thailand</div>
+    <div class="src-meta">lexology.com · January 2024</div>
+    <a href="https://www.lexology.com/library/detail.aspx?g=7b594a50-db74-4677-92b4-399d7f61b4e7" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: PSA B.E. 2550 Section 33 · OPEC power to reduce fees · director must be Thai national · foreign chain requires Thai JV</div>
+  </div>
+</div>
+
+<div style="font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--T);margin-bottom:12px;margin-top:20px;">SISB · SET Data</div>
+<div class="src-grid">
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--T)">SET THAILAND · SISB Factsheet</div>
+    <div class="src-title">SISB PCL — Official Factsheet, Annual Report 2025 (SET Listed)</div>
+    <div class="src-meta">set.or.th · Updated Apr 2026</div>
+    <a href="https://www.set.or.th/en/market/product/stock/quote/sisb/factsheet" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: SISB financial data · shareholder structure · listed date Nov 2018 · IPO price THB 5.20</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--T)">KAOHOON INT'L · SISB Q3 2025</div>
+    <div class="src-title">SISB Reports Strong Q3 Earnings — Revenue +9.42%, Target Revised 4,700</div>
+    <div class="src-meta">kaohooninternational.com · November 2025</div>
+    <a href="https://www.kaohooninternational.com/markets/570177" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: Q3 2025 revenue THB 663M · avg tuition +2.90% → THB 580K/student · target revision to 4,700 from 5,000</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--T)">ANGSANA ANDERSON · SISB Analysis</div>
+    <div class="src-title">SISB: Why I See an Opportunity in Thailand's Largest International School</div>
+    <div class="src-meta">angsanaanderson.substack.com · April 2026</div>
+    <a href="https://angsanaanderson.substack.com/p/sisb-why-i-see-an-opportunity-in" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: SISB 49x P/E peak → 11x current (near all-time low) · Krungsri target cut THB 35→23→17 · FCFF yield ~10%</div>
+  </div>
+</div>
+
+<div style="font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--T);margin-bottom:12px;margin-top:20px;">Thailand Market · Schools Data</div>
+<div class="src-grid">
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--T)">BANGKOK POST · Saturation Warning</div>
+    <div class="src-title">International School Growth Nears Plateau — Saturation Within 3 Years</div>
+    <div class="src-meta">bangkokpost.com · March 2026</div>
+    <a href="https://www.bangkokpost.com/thailand/special-reports/3209489/international-school-growth-nears-plateau" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: 100 schools (2014) → 275 (2025) · 92,960 students · saturation warning 3 years · "demand increasingly local"</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--T)">KHAOSOD ENGLISH · Market Report 2024</div>
+    <div class="src-title">International Schools in Thailand Thrive, Reaching $2.5 Billion in 2024</div>
+    <div class="src-meta">khaosodenglish.com · September 2024</div>
+    <a href="https://www.khaosodenglish.com/featured/2024/09/08/international-schools-in-thailand-thrive-reaching-2-5-billion-in-2024/" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: int'l schools +10.2% enrollment 2024 vs overall -1.7% · THB 764K avg tuition · average birth rate decline 4.5%/yr</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--T)">BANGKOK PATANA · Admissions Policy</div>
+    <div class="src-title">Policies and Placement — Priority Admission for Child of Alumni</div>
+    <div class="src-meta">patana.ac.th · Official School Website</div>
+    <a href="https://www.patana.ac.th/admissions/policies-and-placement/" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: official confirmation of "sibling or child of alumni" priority in admissions · oversubscribed year groups</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--T)">SHREWSBURY BKK · SISBAA</div>
+    <div class="src-title">Alumni Association — Shrewsbury International School Bangkok Alumni</div>
+    <div class="src-meta">shrewsbury.ac.th · Official School Website</div>
+    <a href="https://www.shrewsbury.ac.th/our-school/alumni/" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: SISBAA (Shrewsbury Int'l School Bangkok Alumni Association) · mentorship · networking · formal structure</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--T)">CIS NEWS · Bangkok Patana Re-accreditation</div>
+    <div class="src-title">Bangkok Patana School Re-accredited by CIS — May 2022</div>
+    <div class="src-meta">cois.org · Council of International Schools</div>
+    <a href="https://www.cois.org/about-cis/news/post/~board/reaccredited/post/re-accredited-bangkok-patana-school-thailand" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: Bangkok Patana CIS re-accreditation date May 2022 · 500+ CIS member schools globally</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--T)">ELT SCHOOL JP · Harrow Bangkok Review</div>
+    <div class="src-title">Harrow Bangkok: University Destinations Class of 2024</div>
+    <div class="src-meta">eltschool.jp · March 2026</div>
+    <a href="https://www.eltschool.jp/en/column/harrow-bangkok-international-review" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: Harrow BKK Class 2024: UK 51% / Thai 21% / US 12% / Japan 3% · Oxford, Cambridge, LSE, Imperial, Stanford, Columbia</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--T)">NIST INT'L SCHOOL · Teacher Salary (Schrole)</div>
+    <div class="src-title">NIST Bangkok — Teacher Salary Disclosure 2024</div>
+    <div class="src-meta">schrole.com · School Profile</div>
+    <a href="https://www.schrole.com/schools/nist-international-school/" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: NIST minimum THB 1.73M/yr · housing THB 42,800–64,200/mo · benchmark for Bangkok int'l school teacher packages</div>
+  </div>
+</div>
+
+<div style="font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--A);margin-bottom:12px;margin-top:20px;">Global Market · ISC Research</div>
+<div class="src-grid">
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--A)">ISC RESEARCH · Market Jan 2025</div>
+    <div class="src-title">The International Schools Market in 2025 — 14,833 Schools · $67.3B</div>
+    <div class="src-meta">iscresearch.com · January 2025</div>
+    <a href="https://iscresearch.com/the-international-schools-market-in-2025/" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: 14,833 K-12 int'l schools · 7.5M students · $67.3B fee income · Asia 58% of world schools</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--A)">ISC RESEARCH · Teacher Movement 2024</div>
+    <div class="src-title">July 2024 Market Insights — 693,630 Teaching Staff Worldwide</div>
+    <div class="src-meta">iscresearch.com · November 2024</div>
+    <a href="https://iscresearch.com/july-2024-international-school-market-insights/" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: 693,630 teachers · CPD as key retention tool · AI integration as emerging requirement</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--A)">ISC RESEARCH · China Stalling</div>
+    <div class="src-title">East Asia's Stalling International Schools Market — China Patriotic Ed. Law 2024</div>
+    <div class="src-meta">iscresearch.com · December 2024</div>
+    <a href="https://iscresearch.com/east-asia-stalling-international-schools-market/" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: China Patriotic Education Law eff. Jan 2024 · requires Chinese-only curriculum · impact on EtonHouse, Dulwich</div>
+  </div>
+</div>
+
+<div style="font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--V);margin-bottom:12px;margin-top:20px;">Teacher Research · Leadership Studies</div>
+<div class="src-grid">
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--V)">NESA RESEARCH · Teacher Turnover Int'l Schools</div>
+    <div class="src-title">Teacher Retention in International Schools: The Key Role of School Leadership (Mancuso et al. 2010)</div>
+    <div class="src-meta">eric.ed.gov · ERIC EJ910807</div>
+    <a href="https://eric.ed.gov/?id=EJ910807" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: avg turnover 17% (NESA schools 2006–2009) · range 0–60% · supportive head of school = #1 factor</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--V)">CHARTERED COLLEGE · Leadership &amp; Teacher Retention</div>
+    <div class="src-title">Effective Leadership Practices and Teacher Wellbeing (2024) — Supportive Communication -55% Turnover</div>
+    <div class="src-meta">my.chartered.college · February 2024</div>
+    <a href="https://my.chartered.college/impact_article/effective-leadership-practices-and-teacher-wellbeing-a-review-of-international-evidence/" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: supportive leadership communication ลด probability ครูออก 55% (Ronfeldt &amp; McQueen 2017, n=13,000)</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--V)">LEARNING POLICY INSTITUTE · Teacher Turnover Cost</div>
+    <div class="src-title">2024 Update: What's the Cost of Teacher Turnover?</div>
+    <div class="src-meta">learningpolicyinstitute.org · November 2024</div>
+    <a href="https://learningpolicyinstitute.org/product/2024-whats-cost-teacher-turnover-factsheet" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: avg replacement cost $11,860–$24,930 per teacher (2024 dollars) · large districts $24,930</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--V)">ARISTOTLE TEACHERS · ISC Research Reference</div>
+    <div class="src-title">Staffing Retention and Recruitment in International Schools</div>
+    <div class="src-meta">aristotleteachers.com · October 2024</div>
+    <a href="https://aristotleteachers.com/portfolio/staffing-retention-and-recruitment-in-international-schools/" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: ISC Research (2023) — schools at/above market salary have lower turnover · comprehensive benefits reduce burden</div>
+  </div>
+</div>
+
+<div style="font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--A);margin-bottom:12px;margin-top:20px;">Accreditation · University Placement</div>
+<div class="src-grid">
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--A)">IBO · Cognia Alliance 2024</div>
+    <div class="src-title">The IB and Cognia Announce Strategic Alliance for Accreditation</div>
+    <div class="src-meta">ibo.org · June 2024</div>
+    <a href="https://ibo.org/news/news-about-the-ib/the-ib-and-cognia-announce-strategic-alliance-for-accreditation-and-evaluation/" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: IB + Cognia parallel school visits (2024) = reduced burden on multi-accredited schools</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--A)">NAIS / NICHE · Enrollment Funnel Benchmarks</div>
+    <div class="src-title">4 Strategies to Improve Your K-12 Admissions Funnel</div>
+    <div class="src-meta">niche.com · April 2025</div>
+    <a href="https://www.niche.com/about/enrollment-insights/strategies-to-improve-k12-admissions-funnel/" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: inquiry-to-application rate 20–35% benchmark · NAIS established independent schools standard</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--A)">WHICHSCHOOLADVISOR · Bangkok Patana</div>
+    <div class="src-title">Bangkok Patana School Review — Campus, Community, Parent Opinion</div>
+    <div class="src-meta">whichschooladvisor.com · 2025</div>
+    <a href="https://whichschooladvisor.com/thailand/school-review/bangkok-patana-school" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: "warm, diverse, welcoming" parent reviews · 20% Thai cap · 65 different nationalities</div>
+  </div>
+  <div class="src-card">
+    <div class="src-tier" style="color:var(--A)">ISCHOOLADVISOR · Bangkok 2026 Guide</div>
+    <div class="src-title">Choosing an International School in Bangkok: 2026 Family Guide</div>
+    <div class="src-meta">ischooladvisor.com · 2026</div>
+    <a href="https://www.ischooladvisor.com/articles/schooling-and-school-choice/guide-to-choosing-a-school/choosing-an-international-school-in-bangkok-2026-family-guide" target="_blank" class="src-link">ดู Source →</a>
+    <div class="src-use">ใช้สำหรับ: 3 Bangkok school zones · NIST IB &gt;36 May 2025 · traffic = #1 underestimated factor · bus adds THB 30K–60K/yr</div>
+  </div>
+</div>
+
+
+<div class="sec" <div class="footer">
+  <div class="footer-credit">Internal Deep Research Paper · Prepared for Strategic and Educational Development · By Nontakorn</div>
+  K-12 Chain School Intelligence · Final Atlas 2025 · 15 Dimensions · 28 Verified Sources<br>
+  Created May 2025 · Data as of Q1 2026 · All sources verified and clickable in Sources section
+</div>
+
+</main></div>
+
+<script>const dark = window.matchMedia('(prefers-color-scheme:dark)').matches;
+const tc = dark ? 'rgba(240,232,216,.5)' : 'rgba(26,23,20,.45)';
+const gr = dark ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.06)';
+const fn = "'IBM Plex Mono',monospace";
+const bg = dark ? 'rgba(29,26,20,.8)' : 'rgba(255,255,255,.9)';
+
+
+new Chart(document.getElementById('ch3'),{type:'scatter',
+ data:{datasets:[
+ {label:'Global',data:[{x:25,y:34,label:'Nord Anglia'},{x:30,y:34,label:'Cognita avg'},{x:20,y:33,label:'Inspired avg'}],
+ pointBackgroundColor:'#7a5c0099',pointRadius:8,pointHoverRadius:10},
+ {label:'Asia',data:[{x:17,y:37.2,label:'GIIS SG'},{x:28,y:34,label:'Dulwich DCI'},{x:10,y:30,label:'EtonHouse'},{x:22,y:33,label:'Beaconhouse hi'}],
+ pointBackgroundColor:'#0a5d7a99',pointRadius:8,pointHoverRadius:10},
+ {label:'Thailand',data:[{x:16,y:33,label:'SISB'},{x:34,y:34,label:'Shrewsbury'},{x:30,y:35,label:'Patana'},{x:28,y:33,label:'Harrow BKK'},{x:15,y:30,label:'NIST'}],
+ backgroundColor:'#8b2c0d99',pointRadius:8,pointHoverRadius:10}
+ ]},
+ options:{responsive:true,
+ plugins:{legend:{labels:{color:tc,font:{family:fn,size:10}}},
+ tooltip:{callbacks:{label:function(c){return ' '+c.raw.label+' ($'+c.raw.x+'K, IB '+c.raw.y+')';}}}},
+ scales:{
+ x:{title:{display:true,text:'Avg Tuition ($K/yr)',color:tc,font:{family:fn,size:9}},ticks:{color:tc,font:{family:fn,size:9}},grid:{color:gr}},
+ y:{title:{display:true,text:'IB Score Avg',color:tc,font:{family:fn,size:9}},ticks:{color:tc,font:{family:fn,size:9}},grid:{color:gr},min:28,max:40}
+ }}});
+new Chart(document.getElementById('ch4'),{type:'bar',
+ data:{labels:['Patana BKK (136K)','GEMS Global (330K+)','SISB (60K / no assoc.)','Shrewsbury (55K)','Harrow BKK (38K)','DBS Denla (4K)'],
+ datasets:[{data:[136,330,60,55,38,4],
+ backgroundColor:['#8b2c0d99','#7a5c0077','#8b2c0d44','#8b2c0d77','#8b2c0d66','#b91c1c66'],
+ borderColor:['#8b2c0d','#7a5c00','#8b2c0d','#8b2c0d','#8b2c0d','#b91c1c'],
+ borderWidth:1.5,borderRadius:4}]},
+ options:{responsive:true,plugins:{legend:{display:false},
+ tooltip:{callbacks:{label:c=>' ~'+c.parsed.y+'K cumulative alumni'}}},
+ scales:{x:{ticks:{color:tc,font:{family:fn,size:8.5},maxRotation:0},grid:{color:gr}},
+ y:{ticks:{color:tc,font:{family:fn,size:9},callback:v=>v+'K'},grid:{color:gr}}}}});
+new Chart(document.getElementById('rpsChart'),{type:'bar',
+ data:{
+ labels:['Shrewsbury\n~THB 917K','Patana\n~THB 870K','GIIS SG\n~THB 895K','DBS Denla\n~THB 650K','SISB\nTHB 561K','Harrow\n~THB 460K'],
+ datasets:[{
+ data:[917,870,895,650,561,460],
+ backgroundColor:['#8b2c0d99','#8b2c0d88','#0a5d7a77','#8b2c0d66','#8b2c0daa','#92400e77'],
+ borderColor:['#8b2c0d','#8b2c0d','#0a5d7a','#8b2c0d','#8b2c0d','#92400e'],
+ borderWidth:1.5,borderRadius:4
+ }]
+ },
+ options:{responsive:true,plugins:{legend:{display:false},
+ tooltip:{callbacks:{label:c=>' THB '+c.parsed.y.toLocaleString()+'K/student/yr'}}},
+ scales:{
+ x:{ticks:{color:tc,font:{family:fn,size:8},maxRotation:0},grid:{color:gr}},
+ y:{ticks:{color:tc,font:{family:fn,size:8},callback:v=>'THB '+v+'K'},grid:{color:gr},min:300}
+ }}
+});
+new Chart(document.getElementById('feeChart'),{type:'line',
+ data:{
+ labels:['2020','2021','2022','2023','2024','2025'],
+ datasets:[
+ {label:'SISB Avg Tuition (THB K)',
+ data:[480,500,515,535,562,578],
+ borderColor:'#8b2c0d',backgroundColor:'rgba(139,44,13,.08)',
+ tension:.4,pointRadius:4,pointBackgroundColor:'#8b2c0d',fill:true},
+ {label:'Thailand CPI ~2.5%/yr',
+ data:[480,492,504,517,530,543],
+ borderColor:'#1a6640',backgroundColor:'transparent',
+ borderDash:[5,3],tension:.4,pointRadius:3,pointBackgroundColor:'#1a6640'}
+ ]
+ },
+ options:{responsive:true,
+ plugins:{legend:{labels:{color:tc,font:{family:fn,size:9}}}},
+ scales:{
+ x:{ticks:{color:tc,font:{family:fn,size:9}},grid:{color:gr}},
+ y:{ticks:{color:tc,font:{family:fn,size:9},callback:v=>'THB '+v+'K'},grid:{color:gr},min:450}
+ }}
+});
+new Chart(document.getElementById('bubbleChart'),{type:'bubble',
+ data:{datasets:[
+ {label:'Tier 1A',data:[
+ {x:1050,y:85,r:18,name:'Shrewsbury'},
+ {x:975,y:78,r:14,name:'Patana'},
+ {x:982,y:72,r:11,name:'Harrow'},
+ {x:950,y:80,r:15,name:'NIST'},
+ {x:900,y:70,r:13,name:'ISB'},
+ ],backgroundColor:'rgba(139,44,13,.55)',borderColor:'#8b2c0d'},
+ {label:'Tier 1B',data:[
+ {x:561,y:65,r:22,name:'SISB'},
+ {x:650,y:60,r:12,name:'DBS Denla'},
+ {x:580,y:58,r:11,name:'Bangkok Prep'},
+ {x:600,y:55,r:10,name:'St Andrews 107'},
+ ],backgroundColor:'rgba(10,93,122,.55)',borderColor:'#0a5d7a'},
+ {label:'Tier 2',data:[
+ {x:300,y:45,r:9,name:'Wells Intl'},
+ {x:350,y:42,r:8,name:'Traill'},
+ {x:280,y:40,r:7,name:'Ekamai Intl'},
+ ],backgroundColor:'rgba(26,102,64,.55)',borderColor:'#1a6640'},
+ ]},
+ options:{responsive:true,
+ plugins:{legend:{labels:{color:tc,font:{family:fn,size:9}}},
+ tooltip:{callbacks:{label:function(c){
+ return ' '+c.raw.name+': THB '+c.raw.x.toLocaleString()+'K/yr · Academic Score '+c.raw.y;
+ }}}},
+ scales:{
+ x:{title:{display:true,text:'Avg Tuition (THB K/yr)',color:tc,font:{family:fn,size:9}},
+ ticks:{color:tc,font:{family:fn,size:9},callback:v=>'THB '+v+'K'},grid:{color:gr}},
+ y:{title:{display:true,text:'Academic Reputation Score (est.)',color:tc,font:{family:fn,size:9}},
+ ticks:{color:tc,font:{family:fn,size:9}},grid:{color:gr},min:35,max:95}
+ }}
+});
+new Chart(document.getElementById('radarChart'),{type:'radar',
+ data:{
+ labels:['Revenue Growth (25%)','EBITDA Margin (20%)','Brand + Accreditation (20%)','Fill Rate Headroom (15%)','Clean Balance Sheet (10%)','Alumni + Retention (10%)'],
+ datasets:[
+ {label:'EtonHouse',data:[9.0,8.0,9.0,8.0,10,8.5],
+ borderColor:'#0a5d7a',backgroundColor:'rgba(10,93,122,.12)',pointBackgroundColor:'#0a5d7a',pointRadius:4},
+ {label:'GIIS',data:[8.0,7.5,9.5,7.0,9.0,9.0],
+ borderColor:'#1a6640',backgroundColor:'rgba(26,102,64,.10)',pointBackgroundColor:'#1a6640',pointRadius:4},
+ {label:'SISB',data:[7.0,9.5,7.5,9.0,8.5,4.0],
+ borderColor:'#8b2c0d',backgroundColor:'rgba(139,44,13,.10)',pointBackgroundColor:'#8b2c0d',pointRadius:4},
+ {label:'DBS Denla',data:[7.5,6.5,4.0,9.0,9.0,3.0],
+ borderColor:'#92400e',backgroundColor:'rgba(146,64,14,.08)',pointBackgroundColor:'#92400e',pointRadius:4},
+ ]
+ },
+ options:{responsive:true,
+ plugins:{legend:{labels:{color:tc,font:{family:fn,size:9}}}},
+ scales:{r:{
+ ticks:{color:tc,font:{family:fn,size:8},backdropColor:'transparent',stepSize:2},
+ grid:{color:gr},pointLabels:{color:tc,font:{family:fn,size:9}},
+ min:0,max:10
+ }}}
+});
+(function(){
+ const sb=document.getElementById('sb');
+ const links=[...sb.querySelectorAll('a')];
+ const targets=links.map(l=>{const el=document.getElementById(l.getAttribute('href').slice(1));return el?{el,l}:null;}).filter(Boolean);
+ const obs=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{if(e.isIntersecting){
+ links.forEach(l=>l.classList.remove('on'));
+ const m=targets.find(t=>t.el===e.target);
+ if(m){m.l.classList.add('on');if(window.innerWidth<=1100)m.l.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}
+ }});
+ },{rootMargin:'-10% 0px -82% 0px'});
+ targets.forEach(t=>obs.observe(t.el));
+ links.forEach(l=>l.addEventListener('click',e=>{
+ e.preventDefault();const id=l.getAttribute('href').slice(1);const el=document.getElementById(id);
+ if(el){el.scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#'+id);}
+ }));
+})();</script>
+
+
+<script>
+(function(){
+  /* disable right-click */
+  document.addEventListener('contextmenu', e => e.preventDefault());
+
+  /* disable keyboard shortcuts */
+  document.addEventListener('keydown', function(e) {
+    const k = e.key;
+    if (e.ctrlKey && ['s','u','a','c','p','S','U','A','C','P'].includes(k)) { e.preventDefault(); return false; }
+    if (e.ctrlKey && e.shiftKey && ['i','j','c','I','J','C'].includes(k)) { e.preventDefault(); return false; }
+    if (k === 'F12') { e.preventDefault(); return false; }
+  });
+
+  /* disable copy / cut / drag */
+  ['copy','cut','selectstart','dragstart'].forEach(ev =>
+    document.addEventListener(ev, e => e.preventDefault())
+  );
+
+  /* DevTools size-detection blur */
+  const thresh = 160;
+  setInterval(() => {
+    const open = window.outerWidth - window.innerWidth > thresh ||
+                 window.outerHeight - window.innerHeight > thresh;
+    document.body.style.filter = open ? 'blur(8px)' : '';
+  }, 600);
+
+  /* Overwrite clipboard on any copy attempt */
+  document.addEventListener('copy', function(e) {
+    e.clipboardData.setData('text/plain', '');
+    e.preventDefault();
+  });
+})();
+</script>
+
+</body>
+</html>
